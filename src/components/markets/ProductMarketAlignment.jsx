@@ -33,8 +33,8 @@ import {
 } from "../../data/productMarketAlignment";
 
 import {
-  ROUTES,
   getProductDetailsUrl,
+  getMarketEnquiryUrl,
 } from "../../data/navigation";
 
 import "./ProductMarketAlignment.css";
@@ -60,22 +60,6 @@ const marketCountries = marketRegions.flatMap(
   (region) => region.countries
 );
 
-/* ========================================
-   ENQUIRY URL
-======================================== */
-
-function getMarketEnquiryUrl(productSlug, countryCode) {
-  const [path, hash] = ROUTES.CONTACT.split("#");
-
-  const params = new URLSearchParams({
-    product: productSlug,
-    country: countryCode,
-  });
-
-  return `${path}?${params.toString()}${
-    hash ? `#${hash}` : ""
-  }`;
-}
 
 /* ========================================
    PRODUCT SELECTOR

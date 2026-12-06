@@ -1,0 +1,812 @@
+
+/* ========================================
+   CONTACT FAQ
+======================================== */
+
+.contact-faq {
+  background: var(--color-white);
+}
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.cf-heading {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.cf-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+
+  color: #98752e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+.cf-heading h2 {
+  margin-bottom: 18px;
+
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cf-heading h2 span {
+  color: #98752e;
+}
+
+.cf-heading p {
+  max-width: 680px;
+  margin-inline: auto;
+
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.cf-heading-accent {
+  width: 52px;
+  height: 3px;
+  margin: 24px auto 0;
+
+  background: var(--color-gold);
+}
+
+/* ========================================
+   CONTENT CONTAINER
+======================================== */
+
+.cf-content {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.cf-search {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  margin-bottom: 26px;
+
+  background: var(--color-off-white);
+  border: 1px solid rgba(16, 39, 71, 0.14);
+  border-radius: 9px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cf-search:focus-within {
+  border-color: var(--color-gold);
+
+  box-shadow:
+    0 0 0 3px rgba(197, 160, 82, 0.13);
+}
+
+.cf-search-icon {
+  position: absolute;
+  left: 18px;
+
+  color: #98752e;
+
+  pointer-events: none;
+}
+
+.cf-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+
+  padding: 16px 54px;
+
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.cf-search input::placeholder {
+  color: #737b86;
+}
+
+.cf-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.cf-clear-search {
+  position: absolute;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.cf-clear-search:hover {
+  background: rgba(16, 39, 71, 0.07);
+}
+
+/* ========================================
+   CATEGORY FILTERS
+======================================== */
+
+.cf-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+
+  margin-bottom: 26px;
+}
+
+.cf-category-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 15px;
+
+  background: var(--color-white);
+  border: 1px solid rgba(16, 39, 71, 0.13);
+  border-radius: 7px;
+
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.cf-category-button > svg {
+  flex-shrink: 0;
+  color: #98752e;
+}
+
+.cf-category-button:hover {
+  border-color: var(--color-gold);
+}
+
+.cf-category-button.cf-category-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.cf-category-active > svg {
+  color: var(--color-gold-light);
+}
+
+.cf-category-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 23px;
+  height: 23px;
+  padding-inline: 5px;
+
+  background: rgba(16, 39, 71, 0.06);
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cf-category-active .cf-category-count {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-gold-light);
+}
+
+/* ========================================
+   RESULTS SUMMARY
+======================================== */
+
+.cf-results-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.cf-results-summary p {
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cf-results-summary strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.cf-reset-filters {
+  padding: 5px 0;
+
+  background: transparent;
+  border: 0;
+
+  color: #98752e;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.cf-reset-filters:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   FAQ ACCORDION
+======================================== */
+
+.cf-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+.cf-item {
+  min-width: 0;
+  overflow: hidden;
+
+  background: var(--color-white);
+  border: 1px solid rgba(16, 39, 71, 0.12);
+  border-radius: 9px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cf-item:hover {
+  border-color: rgba(197, 160, 82, 0.7);
+}
+
+.cf-item.cf-item-open {
+  border-color: var(--color-gold);
+
+  box-shadow:
+    0 5px 20px rgba(16, 39, 71, 0.05);
+}
+
+.cf-question-heading {
+  margin: 0;
+}
+
+.cf-question-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: 100%;
+  padding: 21px 24px;
+
+  background: transparent;
+  border: 0;
+
+  font-family: var(--font-body);
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.cf-question-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.cf-question-category {
+  color: #98752e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.cf-question-text {
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.cf-question-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  background: rgba(197, 160, 82, 0.11);
+  border-radius: 7px;
+
+  color: #98752e;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.cf-item-open .cf-question-icon {
+  background: var(--color-primary);
+  color: var(--color-gold-light);
+}
+
+/* ========================================
+   FAQ ANSWER
+======================================== */
+
+.cf-answer {
+  margin-inline: 24px;
+  padding: 18px 0 23px;
+
+  border-top: 1px solid rgba(16, 39, 71, 0.08);
+}
+
+.cf-answer[hidden] {
+  display: none;
+}
+
+.cf-answer p {
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.9;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.cf-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 50px 24px;
+
+  background: var(--color-off-white);
+  border: 1px dashed rgba(16, 39, 71, 0.18);
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.cf-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 72px;
+  height: 72px;
+  margin-bottom: 20px;
+
+  background: rgba(197, 160, 82, 0.13);
+  border-radius: 50%;
+
+  color: #98752e;
+}
+
+.cf-empty-state h3 {
+  margin-bottom: 12px;
+
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.cf-empty-state p {
+  margin-bottom: 24px;
+
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cf-empty-button {
+  padding: 12px 20px;
+
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 7px;
+
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.cf-empty-button:hover {
+  background: var(--color-primary-dark);
+}
+
+/* ========================================
+   BUSINESS ENQUIRY CTA
+======================================== */
+
+.cf-contact-cta {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns:
+    auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+
+  margin-top: 36px;
+  padding: 34px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-dark)
+  );
+
+  border: 1px solid rgba(197, 160, 82, 0.2);
+  border-radius: 12px;
+}
+
+.cf-cta-decoration {
+  position: absolute;
+  z-index: -1;
+  top: -100px;
+  right: -80px;
+
+  width: 320px;
+  height: 320px;
+
+  border: 1px solid rgba(197, 160, 82, 0.13);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.cf-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 66px;
+  height: 66px;
+
+  background: rgba(197, 160, 82, 0.12);
+  border: 1px solid rgba(197, 160, 82, 0.25);
+  border-radius: 12px;
+
+  color: var(--color-gold-light);
+}
+
+.cf-cta-content {
+  min-width: 0;
+}
+
+.cf-cta-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+
+  color: var(--color-gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.cf-cta-content h3 {
+  margin-bottom: 10px;
+
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cf-cta-content p {
+  max-width: 500px;
+
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.cf-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+
+  min-width: 0;
+}
+
+.cf-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 19px;
+
+  background: var(--color-gold);
+  border: 1px solid var(--color-gold);
+  border-radius: 7px;
+
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+
+  transition: background 0.25s ease;
+}
+
+.cf-cta-primary:hover {
+  background: var(--color-gold-light);
+}
+
+.cf-cta-primary svg,
+.cf-cta-email svg {
+  flex-shrink: 0;
+}
+
+.cf-cta-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  max-width: 100%;
+
+  color: var(--color-gold-light);
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+}
+
+.cf-cta-email:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.cf-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contact-faq button:focus-visible,
+.contact-faq a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.cf-question-button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .cf-contact-cta {
+    grid-template-columns:
+      auto minmax(0, 1fr);
+
+    padding: 28px;
+  }
+
+  .cf-cta-actions {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .cf-heading {
+    margin-bottom: 30px;
+  }
+
+  .cf-heading p {
+    font-size: 14px;
+  }
+
+  .cf-search {
+    margin-bottom: 20px;
+  }
+
+  .cf-search input {
+    min-height: 52px;
+    padding-inline: 46px;
+
+    font-size: 16px;
+  }
+
+  .cf-search-icon {
+    left: 14px;
+  }
+
+  .cf-category-filters {
+    justify-content: flex-start;
+    gap: 8px;
+
+    margin-bottom: 20px;
+  }
+
+  .cf-category-button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .cf-category-button > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .cf-question-button {
+    gap: 14px;
+    padding: 18px 16px;
+  }
+
+  .cf-question-text {
+    font-size: 14px;
+  }
+
+  .cf-question-category {
+    font-size: 9px;
+  }
+
+  .cf-question-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cf-answer {
+    margin-inline: 16px;
+    padding: 15px 0 20px;
+  }
+
+  .cf-answer p {
+    font-size: 13px;
+  }
+
+  .cf-contact-cta {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
+
+    margin-top: 26px;
+    padding: 28px 20px;
+
+    text-align: center;
+  }
+
+  .cf-cta-actions {
+    grid-column: auto;
+    align-items: center;
+
+    width: 100%;
+  }
+
+  .cf-cta-primary {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+  .cf-category-button {
+    gap: 6px;
+    padding: 8px 9px;
+  }
+
+  .cf-category-count {
+    min-width: 20px;
+    height: 20px;
+  }
+
+  .cf-question-button {
+    padding: 16px 12px;
+  }
+
+  .cf-answer {
+    margin-inline: 12px;
+  }
+
+  .cf-contact-cta {
+    padding: 24px 16px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-search,
+  .cf-category-button,
+  .cf-item,
+  .cf-question-icon,
+  .cf-cta-primary {
+    transition: none;
+  }
+}

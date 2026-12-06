@@ -22,6 +22,8 @@ import productsImage from "../../assets/images/hero/hero-products.jpg";
 import exportImage from "../../assets/images/hero/hero-export.jpg";
 
 import "./Hero.css";
+import { Link } from "react-router-dom";
+import { ROUTES } from "../../data/navigation";
 
 const slides = [
   {
@@ -35,7 +37,7 @@ const slides = [
     primaryButton: "Explore Products",
     primaryLink: "#products",
     secondaryButton: "Contact Us",
-    secondaryLink: "#contact",
+    secondaryLink: ROUTES.CONTACT,
   },
   {
     id: 2,
@@ -61,7 +63,7 @@ const slides = [
     primaryButton: "Global Markets",
     primaryLink: "#markets",
     secondaryButton: "Let's Connect",
-    secondaryLink: "#contact",
+    secondaryLink: ROUTES.CONTACT,
   },
 ];
 
@@ -179,13 +181,13 @@ export default function Hero() {
                         <ArrowUpRight size={19} />
                       </a>
 
-                      <a
+                      <Link
                         href={slide.secondaryLink}
                         className="hero-btn-secondary"
                       >
                         {slide.secondaryButton}
                         <ArrowRight size={18} />
-                      </a>
+                      </Link>
                     </motion.div>
                   </div>
                 )}

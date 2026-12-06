@@ -29,9 +29,11 @@ import {
   countryProfilesDisclaimer,
 } from "../../data/countryProfiles";
 
-import { ROUTES } from "../../data/navigation";
-
 import "./CountryProfiles.css";
+import {
+//   ROUTES,
+  getCountryEnquiryUrl,
+} from "../../data/navigation";
 
 /* ========================================
    COMBINE GEOGRAPHICAL AND COUNTRY DATA
@@ -58,21 +60,6 @@ const marketCountries = globalMarkets.flatMap(
     })
 );
 
-/* ========================================
-   COUNTRY ENQUIRY URL
-======================================== */
-
-function getCountryEnquiryUrl(countryCode) {
-  const [path, hash] = ROUTES.CONTACT.split("#");
-
-  const params = new URLSearchParams({
-    country: countryCode,
-  });
-
-  return `${path}?${params.toString()}${
-    hash ? `#${hash}` : ""
-  }`;
-}
 
 /* ========================================
    COUNTRY PROFILE PANEL
