@@ -5,6 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { advantages } from "../../data/advantages";
 
 import "./WhyChooseUs.css";
+import { Link } from "react-router-dom";
+import { ROUTES } from "../../data/navigation";
 
 export default function WhyChooseUs() {
   const reduceMotion = useReducedMotion();
@@ -128,13 +130,13 @@ export default function WhyChooseUs() {
             </p>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            to={ROUTES.CONTACT}
             className="why-choose-cta"
           >
             Partner With Us
             <ArrowUpRight size={19} />
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>

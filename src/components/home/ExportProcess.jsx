@@ -9,6 +9,8 @@ import {
 import { exportProcess } from "../../data/exportProcess";
 
 import "./ExportProcess.css";
+import { Link } from "react-router-dom";
+import { ROUTES } from "../../data/navigation";
 
 export default function ExportProcess() {
   const reduceMotion = useReducedMotion();
@@ -142,13 +144,13 @@ export default function ExportProcess() {
             </div>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            to={ROUTES.CONTACT}
             className="export-process-cta"
           >
             Discuss Your Requirements
             <ArrowUpRight size={19} />
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>

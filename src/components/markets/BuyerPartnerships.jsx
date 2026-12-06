@@ -20,25 +20,13 @@ import {
   partnershipDisclaimer,
 } from "../../data/buyerPartnerships";
 
-import { ROUTES } from "../../data/navigation";
+import {
+  ROUTES,
+  getPartnershipEnquiryUrl,
+} from "../../data/navigation";
 
 import "./BuyerPartnerships.css";
 
-/* ========================================
-   PARTNERSHIP ENQUIRY URL
-======================================== */
-
-function getPartnershipEnquiryUrl() {
-  const [path, hash] = ROUTES.CONTACT.split("#");
-
-  const params = new URLSearchParams({
-    enquiryType: "Long-Term Supply Partnership",
-  });
-
-  return `${path}?${params.toString()}${
-    hash ? `#${hash}` : ""
-  }`;
-}
 
 /* ========================================
    BUYER CATEGORY CARD

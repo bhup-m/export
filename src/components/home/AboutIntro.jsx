@@ -10,6 +10,8 @@ import {
 import aboutImage from "../../assets/images/about/about-farm.jpg";
 
 import "./AboutIntro.css";
+import { Link } from "react-router-dom";
+import { ROUTES } from "../../data/navigation";
 
 const highlights = [
   {
@@ -145,13 +147,13 @@ export default function AboutIntro() {
           </div>
 
           {/* CTA */}
-          <a
-            href="#contact"
+          <Link
+            to={ROUTES.CONTACT}
             className="about-cta"
           >
-            Connect With Us
+            Contact Us
             <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>
