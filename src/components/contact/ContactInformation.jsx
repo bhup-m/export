@@ -7,11 +7,14 @@ import {
   Globe2,
   ArrowUpRight,
   Handshake,
-  MessageCircle,
-  Briefcase,
-  Camera,
-  Users,
 } from "lucide-react";
+
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa";
 
 import {
   motion,
@@ -27,17 +30,17 @@ const socialPlatforms = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    icon: Briefcase,
+    icon: FaLinkedinIn,
   },
   {
     id: "instagram",
     label: "Instagram",
-    icon: Camera,
+    icon: FaInstagram,
   },
   {
     id: "facebook",
     label: "Facebook",
-    icon: Users,
+    icon: FaFacebookF,
   },
 ];
 
@@ -258,10 +261,10 @@ export default function ContactInformation() {
                   rel="noopener noreferrer"
                   className="contact-info-channel-link"
                 >
-                  <MessageCircle
-                    size={20}
-                    aria-hidden="true"
-                  />
+                 <FaWhatsapp
+                  size={20}
+                  aria-hidden="true"
+                />
 
                   WhatsApp
 

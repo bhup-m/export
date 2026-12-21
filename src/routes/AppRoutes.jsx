@@ -1,7 +1,18 @@
 
-import { Routes, Route } from "react-router-dom";
+import {
+  Routes,
+  Route,
+} from "react-router-dom";
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
 
 import MainLayout from "../components/layout/MainLayout";
+
+/* ========================================
+   APPLICATION PAGES
+======================================== */
 
 import HomePage from "../pages/HomePage";
 import AboutPage from "../pages/AboutPage";
@@ -11,62 +22,92 @@ import FarmersPage from "../pages/FarmersPage";
 import QualityPage from "../pages/QualityPage";
 import GlobalMarketsPage from "../pages/GlobalMarketsPage";
 import ContactPage from "../pages/ContactPage";
+
+/* ========================================
+   LEGAL PAGES
+======================================== */
+
+import PrivacyPolicyPage from "../pages/PrivacyPolicyPage";
+import TermsAndConditionsPage from "../pages/TermsAndConditionsPage";
+
+/* ========================================
+   ERROR PAGE
+======================================== */
+
 import NotFoundPage from "../pages/NotFoundPage";
+
+/* ========================================
+   APPLICATION ROUTES
+======================================== */
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<MainLayout />}>
-        {/* Homepage */}
-        <Route index element={<HomePage />} />
 
-        {/* About Us */}
+        {/* Homepage */}
+
+        <Route
+          index
+          element={<HomePage />}
+        />
+
+        {/* Business Pages */}
+
         <Route
           path="about"
           element={<AboutPage />}
         />
 
-        {/* Product Catalogue */}
         <Route
           path="products"
           element={<ProductsPage />}
         />
 
-        {/* Dynamic Product Details */}
         <Route
           path="products/:slug"
           element={<ProductDetailsPage />}
         />
 
-        {/* Farmers & Sourcing */}
         <Route
           path="farmers"
           element={<FarmersPage />}
         />
 
-        {/* Quality & Standards */}
         <Route
           path="quality"
           element={<QualityPage />}
         />
 
-        {/* Global Markets */}
         <Route
           path="markets"
           element={<GlobalMarketsPage />}
         />
 
-        {/* Contact & Buyer Enquiry */}
         <Route
           path="contact"
           element={<ContactPage />}
         />
 
-        {/* Custom 404 */}
+        {/* Legal Pages */}
+
+        <Route
+          path="privacy-policy"
+          element={<PrivacyPolicyPage />}
+        />
+
+        <Route
+          path="terms-and-conditions"
+          element={<TermsAndConditionsPage />}
+        />
+
+        {/* Fallback Route */}
+
         <Route
           path="*"
           element={<NotFoundPage />}
         />
+
       </Route>
     </Routes>
   );

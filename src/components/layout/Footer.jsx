@@ -1,322 +1,548 @@
 
-import {
-    Globe2,
-    ArrowUpRight,
-    Mail,
-    MapPin,
-    Briefcase,
-    Camera,
-    Users,
-    MessageCircle,
-} from "lucide-react";
-
 import { Link } from "react-router-dom";
 
-import { contactDetails } from "../../data/contactDetails";
-import { getActiveProducts } from "../../data/products";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronRight,
+  Mail,
+  MapPin,
+  Globe2,
+//   Linkedin,
+//   Instagram,
+//   Facebook,
+  MessageCircle,
+} from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa";
 
 import {
-    footerLinks,
-    ROUTES,
-    getProductDetailsUrl
+  ROUTES,
+  footerLinks,
+  legalLinks,
+  getProductDetailsUrl,
 } from "../../data/navigation";
+
+import { getActiveProducts } from "../../data/products";
+
+import { contactDetails } from "../../data/contactDetails";
 
 import "./Footer.css";
 
+/* ========================================
+   SOCIAL MEDIA CONFIGURATION
+======================================== */
+
+const socialPlatforms = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    icon: FaLinkedinIn,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    icon: FaInstagram,
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    icon: FaFacebookF,
+  },
+];
+
+/* ========================================
+   FOOTER COMPONENT
+======================================== */
+
 export default function Footer() {
-    const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
 
-    const socialLinks = [
-        {
-            name: "LinkedIn",
-            icon: Briefcase,
-            href: contactDetails.socialLinks?.linkedin,
-        },
-        {
-            name: "Instagram",
-            icon: Camera,
-            href: contactDetails.socialLinks?.instagram,
-        },
-        {
-            name: "Facebook",
-            icon: Users,
-            href: contactDetails.socialLinks?.facebook,
-        },
-        {
-            name: "WhatsApp",
-            icon: MessageCircle,
-            href: contactDetails.whatsapp
-                ? `https://wa.me/${contactDetails.whatsapp}`
-                : "",
-        },
-        {
-            name: "Email",
-            icon: Mail,
-            href: `mailto:${contactDetails.email}`,
-        },
-    ].filter((social) => Boolean(social.href));
+  const {
+    companyName,
+    email,
+    website,
+    location,
+    whatsapp,
+    socialLinks = {},
+  } = contactDetails;
 
-    const legalLinks = [
-        {
-            label: "Privacy Policy",
-            href: contactDetails.legalLinks?.privacyPolicy,
-        },
-        {
-            label: "Terms & Conditions",
-            href: contactDetails.legalLinks?.termsAndConditions,
-        },
-    ].filter((link) => Boolean(link.href));
+  const footerProducts =
+    getActiveProducts().slice(0, 6);
 
-    return (
-        <footer className="site-footer">
-            <div className="footer-container">
+  const locationText = [
+    location?.city,
+    location?.district,
+    location?.state,
+    location?.country,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
-                {/* Business Partnership Banner */}
+  /* ======================================
+     ACTIVE SOCIAL MEDIA LINKS
+  ====================================== */
 
-                <div className="footer-cta">
-                    <div className="footer-cta-content">
-                        <span className="footer-eyebrow">
-                            <span />
-                            GROW WITH US
-                        </span>
+  const activeSocialLinks = socialPlatforms
+    .map((platform) => ({
+      ...platform,
+      href: socialLinks[platform.id]?.trim(),
+    }))
+    .filter((platform) =>
+      platform.href?.startsWith("https://")
+    );
 
-                        <h2>
-                            Your Trusted Agricultural
-                            <span> Sourcing Partner.</span>
-                        </h2>
+  /* ======================================
+     WHATSAPP CONFIGURATION
+  ====================================== */
 
-                        <p>
-                            Connecting Indian agriculture with
-                            global business opportunities.
-                        </p>
-                    </div>
+  const whatsappNumber = String(
+    whatsapp || ""
+  ).replace(/\D/g, "");
+
+  const whatsappUrl =
+    /^[1-9]\d{7,14}$/.test(whatsappNumber)
+      ? `https://wa.me/${whatsappNumber}`
+      : "";
+
+  const hasSocialLinks =
+    activeSocialLinks.length > 0 ||
+    Boolean(whatsappUrl);
+
+  return (
+    <footer className="sge-footer">
+
+      {/* ==================================
+          FOOTER TOP CTA
+      ================================== */}
+
+      <div className="footer-top">
+        <div className="container footer-top-inner">
+
+          <div className="footer-top-content">
+
+            <span className="footer-eyebrow">
+              BUILDING GLOBAL PARTNERSHIPS
+            </span>
+
+            <h2>
+              Let's Grow
+              <span> Together.</span>
+            </h2>
+
+            <p>
+              Connecting Indian agricultural
+              sourcing opportunities with
+              international business partners.
+            </p>
+
+          </div>
+
+          <Link
+            to={ROUTES.CONTACT}
+            className="footer-cta-button"
+          >
+            Let's Do Business
+
+            <ArrowUpRight
+              size={19}
+              aria-hidden="true"
+            />
+          </Link>
+
+        </div>
+      </div>
+
+      {/* ==================================
+          MAIN FOOTER
+      ================================== */}
+
+      <div className="footer-main">
+        <div className="container footer-grid">
+
+          {/* ==================================
+              COLUMN 1 — BRAND INFORMATION
+          ================================== */}
+
+          <div className="footer-brand-column">
+
+            <Link
+              to={ROUTES.HOME}
+              className="footer-brand"
+              aria-label={`${companyName} homepage`}
+            >
+              <div className="footer-brand-icon">
+                <Globe2
+                  size={34}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </div>
+
+              <div className="footer-brand-text">
+                <span className="footer-brand-name">
+                  SHARANGA
+                </span>
+
+                <span className="footer-brand-subtitle">
+                  GLOBAL EXPORTS
+                </span>
+              </div>
+            </Link>
+
+            <p className="footer-brand-description">
+              Rooted in India's agricultural
+              heritage, Sharanga Global Exports
+              is focused on connecting quality
+              agricultural produce with global
+              business opportunities through
+              responsible sourcing and trusted
+              partnerships.
+            </p>
+
+            <div className="footer-brand-tagline">
+              <span />
+
+              From Indian Farms.
+              To Global Opportunities.
+            </div>
+
+            {/* Social Media */}
+
+            {hasSocialLinks && (
+              <div className="footer-social-section">
+
+                <span className="footer-social-label">
+                  CONNECT WITH US
+                </span>
+
+                <div className="footer-social-links">
+
+                  {activeSocialLinks.map(
+                    (platform) => {
+                      const Icon = platform.icon;
+
+                      return (
+                        <a
+                          key={platform.id}
+                          href={platform.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="footer-social-link"
+                          aria-label={`${platform.label} (opens in a new tab)`}
+                        >
+                          <Icon
+                            size={18}
+                            aria-hidden="true"
+                          />
+                        </a>
+                      );
+                    }
+                  )}
+
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-link"
+                      aria-label="WhatsApp (opens in a new tab)"
+                    >
+                    <FaWhatsapp
+                        size={19}
+                        aria-hidden="true"
+                    />
+                    </a>
+                  )}
+
+                </div>
+              </div>
+            )}
+
+          </div>
+
+          {/* ==================================
+              COLUMN 2 — QUICK LINKS
+          ================================== */}
+
+          <div className="footer-column">
+
+            <h3 className="footer-column-heading">
+              Quick Links
+            </h3>
+
+            <div
+              className="footer-heading-accent"
+              aria-hidden="true"
+            />
+
+            <nav aria-label="Footer quick links">
+
+              <ul className="footer-link-list">
+
+                {footerLinks.map((item) => (
+                  <li key={item.href}>
 
                     <Link
-                        to={ROUTES.CONTACT}
-                        className="footer-cta-btn"
+                      to={item.href}
+                      className="footer-nav-link"
                     >
-                        Let's Do Business
-                        <ArrowUpRight size={20} />
+                      <ChevronRight
+                        size={14}
+                        aria-hidden="true"
+                      />
+
+                      <span>{item.label}</span>
                     </Link>
-                </div>
 
-                {/* Main Footer */}
+                  </li>
+                ))}
 
-                <div className="footer-grid">
+              </ul>
 
-                    {/* Company Branding */}
+            </nav>
 
-                    <div className="footer-brand-column">
-                        <Link
-                            to={ROUTES.HOME}
-                            className="footer-brand"
-                            aria-label="Sharanga Global Exports home"
-                        >
-                            <div className="footer-brand-icon">
-                                <Globe2 size={31} strokeWidth={1.4} />
-                            </div>
+          </div>
 
-                            <div className="footer-brand-text">
-                                <span className="footer-brand-name">
-                                    SHARANGA
-                                </span>
+          {/* ==================================
+              COLUMN 3 — OUR PRODUCTS
+          ================================== */}
 
-                                <span className="footer-brand-subtitle">
-                                    GLOBAL EXPORTS
-                                </span>
-                            </div>
-                        </Link>
+          <div className="footer-column">
 
-                        <p className="footer-brand-description">
-                            Rooted in generations of agricultural
-                            trading experience, Sharanga Global
-                            Exports is driven by a vision to
-                            connect Indian agricultural produce
-                            with international markets.
-                        </p>
+            <h3 className="footer-column-heading">
+              Our Products
+            </h3>
 
-                        <div className="footer-brand-tagline">
-                            <span />
-                            Rooted in India. Connected Globally.
-                        </div>
+            <div
+              className="footer-heading-accent"
+              aria-hidden="true"
+            />
 
-                        <div className="footer-socials">
-                            {socialLinks.map((social) => {
-                                const Icon = social.icon;
+            <nav aria-label="Footer product links">
 
-                                const isEmail =
-                                    social.href.startsWith("mailto:");
+              <ul className="footer-link-list">
 
-                                return (
-                                    <a
-                                        key={social.name}
-                                        href={social.href}
-                                        target={isEmail ? undefined : "_blank"}
-                                        rel={
-                                            isEmail
-                                                ? undefined
-                                                : "noopener noreferrer"
-                                        }
-                                        aria-label={social.name}
-                                        title={social.name}
-                                        className="footer-social-link"
-                                    >
-                                        <Icon size={18} strokeWidth={1.7} />
-                                    </a>
-                                );
-                            })}
-                        </div>
-                    </div>
+                {footerProducts.map((product) => (
+                  <li key={product.id}>
 
-                    {/* Quick Navigation */}
-
-                    <nav
-                        className="footer-column"
-                        aria-label="Footer navigation"
+                    <Link
+                      to={getProductDetailsUrl(
+                        product.slug
+                      )}
+                      className="footer-nav-link"
                     >
-                        <h3>Quick Links</h3>
+                      <ChevronRight
+                        size={14}
+                        aria-hidden="true"
+                      />
 
-                        <ul className="footer-links">
-                            {footerLinks.map((link) => (
-                                <li key={link.label}>
-                                    <Link to={link.href}>
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
+                      <span>{product.name}</span>
+                    </Link>
 
-                    {/* Product Links */}
+                  </li>
+                ))}
 
-                    <nav
-                        className="footer-column"
-                        aria-label="Product enquiries"
+              </ul>
+
+            </nav>
+
+            <Link
+              to={ROUTES.PRODUCTS}
+              className="footer-view-products"
+            >
+              View All Products
+
+              <ArrowRight
+                size={15}
+                aria-hidden="true"
+              />
+            </Link>
+
+          </div>
+
+          {/* ==================================
+              COLUMN 4 — CONTACT INFORMATION
+          ================================== */}
+
+          <div className="footer-column footer-contact-column">
+
+            <h3 className="footer-column-heading">
+              Contact Us
+            </h3>
+
+            <div
+              className="footer-heading-accent"
+              aria-hidden="true"
+            />
+
+            <address className="footer-contact-list">
+
+              {/* Location */}
+
+              {locationText && (
+                <div className="footer-contact-item">
+
+                  <div className="footer-contact-icon">
+                    <MapPin
+                      size={19}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div className="footer-contact-content">
+
+                    <span className="footer-contact-label">
+                      Business Location
+                    </span>
+
+                    <p>{locationText}</p>
+
+                  </div>
+
+                </div>
+              )}
+
+              {/* Email */}
+
+              {email && (
+                <div className="footer-contact-item">
+
+                  <div className="footer-contact-icon">
+                    <Mail
+                      size={19}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div className="footer-contact-content">
+
+                    <span className="footer-contact-label">
+                      Email Address
+                    </span>
+
+                    <a href={`mailto:${email}`}>
+                      {email}
+                    </a>
+
+                  </div>
+
+                </div>
+              )}
+
+              {/* Website */}
+
+              {website && (
+                <div className="footer-contact-item">
+
+                  <div className="footer-contact-icon">
+                    <Globe2
+                      size={19}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div className="footer-contact-content">
+
+                    <span className="footer-contact-label">
+                      Website
+                    </span>
+
+                    <Link to={ROUTES.HOME}>
+                      {website}
+                    </Link>
+
+                  </div>
+
+                </div>
+              )}
+
+              {/* WhatsApp */}
+
+              {whatsappUrl && (
+                <div className="footer-contact-item">
+
+                  <div className="footer-contact-icon">
+                    <MessageCircle
+                      size={19}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div className="footer-contact-content">
+
+                    <span className="footer-contact-label">
+                      WhatsApp
+                    </span>
+
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                        <h3>Our Products</h3>
+                      +{whatsappNumber}
+                    </a>
 
-                        <ul className="footer-links">
-                            {getActiveProducts().slice(0, 6).map((product) => (
-                                <li key={product.id}>
-                                    <Link to={getProductDetailsUrl(product.slug)}>
-                                        {product.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                  </div>
 
-                        <Link
-                            to={ROUTES.PRODUCTS}
-                            className="footer-view-all"
-                        >
-                            View All Products
-                            <ArrowUpRight size={16} />
-                        </Link>
-                    </nav>
-
-                    {/* Contact Information */}
-
-                    <div className="footer-column">
-                        <h3>Get In Touch</h3>
-
-                        <div className="footer-contact-list">
-                            <div className="footer-contact-item">
-                                <MapPin size={20} strokeWidth={1.6} />
-
-                                <div>
-                                    <span>Our Roots</span>
-
-                                    <p>
-                                        {contactDetails.location.city},
-                                        {" "}
-                                        {contactDetails.location.district},
-                                        <br />
-                                        {contactDetails.location.state},
-                                        {" "}
-                                        {contactDetails.location.country}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="footer-contact-item">
-                                <Mail size={20} strokeWidth={1.6} />
-
-                                <div>
-                                    <span>Business Enquiries</span>
-
-                                    <a href={`mailto:${contactDetails.email}`}>
-                                        {contactDetails.email}
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div className="footer-contact-item">
-                                <Globe2 size={20} strokeWidth={1.6} />
-
-                                <div>
-                                    <span>Website</span>
-
-                                    <p>{contactDetails.website}</p>
-                                </div>
-                            </div>
-
-                            {contactDetails.whatsapp && (
-                                <div className="footer-contact-item">
-                                    <MessageCircle
-                                        size={20}
-                                        strokeWidth={1.6}
-                                    />
-
-                                    <div>
-                                        <span>WhatsApp</span>
-
-                                        <a
-                                            href={`https://wa.me/${contactDetails.whatsapp}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            +{contactDetails.whatsapp}
-                                        </a>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    </div>
                 </div>
+              )}
 
-                {/* Copyright & Legal Information */}
+            </address>
 
-                <div className="footer-bottom">
-                    <p className="footer-copyright">
-                        © {currentYear} Sharanga Global Exports.
-                        All rights reserved.
-                    </p>
+            <Link
+              to={ROUTES.CONTACT}
+              className="footer-contact-action"
+            >
+              Get in Touch
 
-                    {legalLinks.length > 0 && (
-                        <nav
-                            className="footer-legal-links"
-                            aria-label="Legal navigation"
-                        >
-                            {legalLinks.map((link) => (
-                                <a key={link.label} href={link.href}>
-                                    {link.label}
-                                </a>
-                            ))}
-                        </nav>
-                    )}
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+              />
+            </Link>
 
-                    <div className="footer-india">
-                        <span
-                            className="footer-india-flag"
-                            aria-hidden="true"
-                        >
-                            🇮🇳
-                        </span>
+          </div>
 
-                        Proudly Rooted in India
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
+        </div>
+      </div>
+
+      {/* ==================================
+          FOOTER BOTTOM — COPYRIGHT & LEGAL
+      ================================== */}
+
+      <div className="footer-bottom">
+
+        <div className="container footer-bottom-inner">
+
+          <p className="footer-copyright">
+            © {currentYear} {companyName}.
+            All rights reserved.
+          </p>
+
+          <nav
+            className="footer-legal-navigation"
+            aria-label="Legal navigation"
+          >
+            {legalLinks.map((item) => (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="footer-legal-link"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+        </div>
+
+      </div>
+
+    </footer>
+  );
 }

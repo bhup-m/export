@@ -1,0 +1,196 @@
+
+/* ========================================
+   LEGAL TABLE OF CONTENTS
+======================================== */
+
+.legal-toc {
+  min-width: 0;
+
+  background: var(--color-white);
+  border: 1px solid rgba(16, 39, 71, 0.1);
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   DESKTOP HEADING
+======================================== */
+
+.ltoc-desktop-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 21px 20px;
+
+  border-bottom: 1px solid
+    rgba(16, 39, 71, 0.08);
+
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ltoc-desktop-heading svg,
+.ltoc-mobile-label svg {
+  color: #98752e;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   NAVIGATION LIST
+======================================== */
+
+.ltoc-list {
+  display: grid;
+  gap: 4px;
+
+  padding: 12px;
+
+  max-height: min(55vh, 520px);
+  overflow-y: auto;
+
+  list-style: none;
+}
+
+.ltoc-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 12px 10px;
+
+  border-left: 3px solid transparent;
+  border-radius: 5px;
+
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ltoc-link:hover {
+  background: var(--color-off-white);
+  color: var(--color-primary);
+}
+
+.ltoc-link.ltoc-link-active {
+  background: rgba(197, 160, 82, 0.13);
+  border-left-color: var(--color-gold);
+
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.ltoc-number {
+  flex-shrink: 0;
+
+  color: #98752e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ltoc-label {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.ltoc-link > svg {
+  flex-shrink: 0;
+  color: #98752e;
+}
+
+/* ========================================
+   MOBILE TOGGLE
+======================================== */
+
+.ltoc-mobile-toggle {
+  display: none;
+}
+
+.ltoc-mobile-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ltoc-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.ltoc-link:focus-visible,
+.ltoc-mobile-toggle:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -3px;
+}
+
+/* ========================================
+   TABLET & MOBILE
+======================================== */
+
+@media (max-width: 1024px) {
+  .ltoc-desktop-heading {
+    display: none;
+  }
+
+  .ltoc-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    padding: 18px;
+
+    background: var(--color-white);
+    border: 0;
+
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+  }
+
+  .ltoc-mobile-toggle > svg {
+    transition: transform 0.25s ease;
+  }
+
+  .ltoc-list {
+    display: none;
+    max-height: none;
+  }
+
+  .ltoc-list.ltoc-list-open {
+    display: grid;
+
+    border-top: 1px solid
+      rgba(16, 39, 71, 0.08);
+  }
+
+  .ltoc-link {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ltoc-link,
+  .ltoc-mobile-toggle > svg {
+    transition: none;
+  }
+}
