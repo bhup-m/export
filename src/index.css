@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 @import "tailwindcss";
 
 /* SGE BRAND DESIGN SYSTEM */
@@ -19,8 +17,8 @@
   --color-text: #454B55;
   --color-muted: #858B94;
 
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-heading: "Playfair Display Variable", serif;
+  --font-body: "DM Sans Variable", sans-serif;
 
   --container-width: 1240px;
   --section-spacing: 100px;

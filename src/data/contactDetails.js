@@ -1,11 +1,11 @@
 
 export const contactDetails = {
   companyName: "Sharanga Global Exports",
+
   email: "info@sharangaglobal.com",
+
   website: "www.sharangaglobal.com",
 
-  // Add verified business number with country code.
-  // Example format: 91XXXXXXXXXX
   whatsapp: "",
 
   location: {
@@ -14,17 +14,17 @@ export const contactDetails = {
     state: "Maharashtra",
     country: "India",
   },
-  socialLinks: {
-    linkedin: "",
-    instagram: "",
-    facebook: "",
-  },
 
-  legalLinks: {
-    privacyPolicy: "",
-    termsAndConditions: "",
-  },
+  socialLinks: {
+  linkedin: "https://www.linkedin.com/",
+  instagram: "https://www.instagram.com/",
+  facebook: "https://www.facebook.com/",
+},
 };
+
+/* ========================================
+   QUANTITY UNITS
+======================================== */
 
 export const quantityUnits = [
   "Kilograms (KG)",
@@ -34,6 +34,10 @@ export const quantityUnits = [
   "40ft Container",
   "Other",
 ];
+
+/* ========================================
+   ENQUIRY TYPES
+======================================== */
 
 export const enquiryTypes = [
   "Product Quotation",
