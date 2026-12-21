@@ -1,121 +1,1194 @@
 
-.sge-not-found {
+/* =====================================================
+   SHARANGA GLOBAL EXPORTS
+   PREMIUM CUSTOM 404 PAGE
+   ===================================================== */
+
+.nfp-page {
+  width: 100%;
+  min-width: 0;
+  background: var(--color-off-white);
+  font-family: var(--font-body);
+}
+
+
+/* =====================================================
+   404 HERO SECTION
+   ===================================================== */
+
+.nfp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 70vh;
-  padding: 70px 24px;
-  background: var(--color-off-white);
+
+  min-height: 650px;
+  padding: 85px 0 75px;
+
+  background: linear-gradient(
+    135deg,
+    #091b32 0%,
+    #102747 55%,
+    #183451 100%
+  );
+
+  color: var(--color-white);
   text-align: center;
 }
 
-.sge-not-found-content {
+
+/* Decorative Background */
+
+.nfp-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(197, 160, 82, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 5% 95%,
+      rgba(197, 160, 82, 0.06),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(255, 255, 255, 0.04),
+      transparent 35%
+    );
+}
+
+.nfp-hero-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+}
+
+.nfp-hero-container {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  max-width: 650px;
+
+  max-width: 1000px;
 }
 
-.sge-not-found-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  margin-bottom: 20px;
-  border: 1px solid rgba(197, 160, 82, 0.3);
-  border-radius: 50%;
-  background: rgba(197, 160, 82, 0.1);
-  color: #987633;
-}
 
-.sge-not-found-code {
-  display: block;
-  color: var(--color-gold);
-  font-family: var(--font-heading);
-  font-size: clamp(90px, 15vw, 160px);
-  font-weight: 700;
-  line-height: 1;
-}
+/* =====================================================
+   EYEBROW
+   ===================================================== */
 
-.sge-not-found-label {
-  margin-top: 20px;
-  color: #987633;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
-.sge-not-found h1 {
-  margin: 20px 0 16px;
-  color: var(--color-primary);
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.sge-not-found p {
-  max-width: 500px;
-  color: var(--color-text);
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.sge-not-found-button {
+.nfp-eyebrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 52px;
-  margin-top: 30px;
-  padding: 14px 28px;
-  border-radius: 4px;
-  background: var(--color-primary);
+  gap: 9px;
+
+  margin-bottom: 18px;
+
+  color: var(--color-gold-light);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  line-height: 1.5;
+}
+
+.nfp-eyebrow svg {
+  flex-shrink: 0;
+}
+
+
+/* =====================================================
+   404 DECORATIVE VISUAL
+   ===================================================== */
+
+.nfp-error-visual {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(100%, 420px);
+  height: 235px;
+
+  margin: 0 auto 12px;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* Decorative Globe */
+
+.nfp-globe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 220px;
+  height: 220px;
+
+  transform: translate(-50%, -50%);
+
+  color: var(--color-gold);
+  opacity: 0.19;
+}
+
+
+/* Decorative Orbits */
+
+.nfp-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.nfp-orbit-outer {
+  width: 260px;
+
+  border: 1px dashed rgba(197, 160, 82, 0.27);
+}
+
+.nfp-orbit-inner {
+  width: 190px;
+
+  border: 1px solid rgba(197, 160, 82, 0.14);
+}
+
+
+/* Decorative Orbit Dots */
+
+.nfp-orbit-dot {
+  position: absolute;
+  z-index: 1;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--color-gold-light);
+
+  box-shadow: 0 0 15px rgba(197, 160, 82, 0.7);
+}
+
+.nfp-dot-one {
+  top: 15%;
+  left: 24%;
+}
+
+.nfp-dot-two {
+  right: 22%;
+  bottom: 17%;
+
+  width: 5px;
+  height: 5px;
+}
+
+
+/* Large 404 Typography */
+
+.nfp-error-code {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+
+  font-family: var(--font-heading);
+  font-size: clamp(120px, 15vw, 205px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.065em;
+
+  color: var(--color-gold-light);
+
+  background: linear-gradient(
+    180deg,
+    #f1dca4 0%,
+    #d9bc7a 45%,
+    #b28b40 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(
+    0 8px 25px rgba(0, 0, 0, 0.18)
+  );
+}
+
+
+/* =====================================================
+   ERROR LABEL AND HEADING
+   ===================================================== */
+
+.nfp-error-label {
+  display: block;
+
+  margin-bottom: 20px;
+
+  color: var(--color-gold-light);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.nfp-heading-accent {
+  width: 48px;
+  height: 2px;
+
+  margin-bottom: 24px;
+
+  background: var(--color-gold);
+}
+
+.nfp-heading {
+  max-width: 900px;
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 600;
+  line-height: 1.25;
+
   color: var(--color-white);
+}
+
+.nfp-heading-highlight {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--color-gold-light);
+
+  font-size: 0.78em;
+  font-weight: 500;
+}
+
+.nfp-description {
+  max-width: 630px;
+
+  margin: 23px auto 0;
+
+  color: #c4ceda;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+
+/* =====================================================
+   PRIMARY NAVIGATION BUTTONS
+   ===================================================== */
+
+.nfp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  width: 100%;
+  margin-top: 32px;
+}
+
+.nfp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  min-height: 54px;
+  padding: 15px 25px;
+
+  border: 1px solid transparent;
+  border-radius: 4px;
+
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
   text-decoration: none;
+
   transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.sge-not-found-button:hover {
-  transform: translateY(-3px);
+.nfp-button svg {
+  flex-shrink: 0;
+}
+
+
+/* Primary Button */
+
+.nfp-button-primary {
   background: var(--color-gold);
-  color: var(--color-primary-dark);
+  border-color: var(--color-gold);
+  color: var(--color-primary);
 }
 
-.sge-not-found-button:focus-visible {
-  outline: 2px solid var(--color-primary);
+
+/* Secondary Button */
+
+.nfp-button-secondary {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(197, 160, 82, 0.7);
+  color: var(--color-gold-light);
+}
+
+
+/* Keyboard Focus */
+
+.nfp-button:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 5px;
+}
+
+
+/* Brand Tagline */
+
+.nfp-brand-message {
+  margin: 32px 0 0;
+
+  color: #aab8ca;
+
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.7px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   RECOVERY NAVIGATION SECTION
+   ===================================================== */
+
+.nfp-recovery {
+  background: var(--color-off-white);
+}
+
+.nfp-recovery-header {
+  max-width: 750px;
+  margin: 0 auto 42px;
+
+  text-align: center;
+}
+
+.nfp-section-eyebrow {
+  display: inline-block;
+
+  margin-bottom: 15px;
+
+  color: #967435;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.nfp-recovery-header h2 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.3;
+
+  color: var(--color-heading);
+}
+
+.nfp-recovery-header p {
+  max-width: 620px;
+  margin: 17px auto 0;
+
+  color: var(--color-text);
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* =====================================================
+   RECOVERY CARDS
+   ===================================================== */
+
+.nfp-recovery-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.nfp-recovery-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 225px;
+
+  padding: 28px 24px;
+
+  background: var(--color-white);
+
+  border: 1px solid #e4e6e9;
+  border-radius: 6px;
+
+  text-decoration: none;
+
+  box-shadow: 0 5px 20px rgba(16, 39, 71, 0.035);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.nfp-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  margin-bottom: 22px;
+
+  background: rgba(197, 160, 82, 0.1);
+  border: 1px solid rgba(197, 160, 82, 0.18);
+  border-radius: 5px;
+
+  color: #967435;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.nfp-card-content {
+  width: 100%;
+}
+
+.nfp-card-content h3 {
+  margin: 0 0 10px;
+
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: var(--color-primary);
+
+  overflow-wrap: anywhere;
+}
+
+.nfp-card-content p {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.nfp-card-arrow {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+
+  color: #967435;
+
+  transition: transform 0.3s ease;
+}
+
+.nfp-recovery-card:focus-visible {
+  outline: 2px solid #967435;
   outline-offset: 4px;
 }
 
-@media screen and (max-width: 767px) {
-  .sge-not-found {
-    min-height: 60vh;
-    padding: 45px 20px;
+
+/* =====================================================
+   HOVER EFFECTS
+   ===================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .nfp-button-primary:hover {
+    background: var(--color-gold-light);
+    border-color: var(--color-gold-light);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 24px rgba(197, 160, 82, 0.18);
   }
 
-  .sge-not-found-icon {
-    width: 65px;
-    height: 65px;
+  .nfp-button-secondary:hover {
+    background: rgba(197, 160, 82, 0.12);
+    border-color: var(--color-gold-light);
+
+    transform: translateY(-3px);
   }
 
-  .sge-not-found p {
+  .nfp-recovery-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--color-gold);
+
+    box-shadow: 0 15px 35px rgba(16, 39, 71, 0.09);
+  }
+
+  .nfp-recovery-card:hover .nfp-card-icon {
+    background: var(--color-primary);
+    color: var(--color-gold-light);
+  }
+
+  .nfp-recovery-card:hover .nfp-card-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+
+/* =====================================================
+   LARGE DESKTOP
+   ===================================================== */
+
+@media (min-width: 1600px) {
+
+  .nfp-hero {
+    min-height: 740px;
+    padding: 95px 0 85px;
+  }
+
+  .nfp-error-visual {
+    height: 270px;
+  }
+
+  .nfp-globe {
+    width: 245px;
+    height: 245px;
+  }
+
+  .nfp-orbit-outer {
+    width: 285px;
+  }
+
+  .nfp-orbit-inner {
+    width: 215px;
+  }
+
+  .nfp-recovery-grid {
+    gap: 28px;
+  }
+
+  .nfp-recovery-card {
+    min-height: 245px;
+    padding: 32px 28px;
+  }
+
+  .nfp-card-arrow {
+    top: 32px;
+    right: 28px;
+  }
+
+  .nfp-card-content h3 {
+    font-size: 19px;
+  }
+
+  .nfp-card-content p {
     font-size: 14px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sge-not-found-button {
-    transition: none;
+
+/* =====================================================
+   LAPTOP SCREENS
+   ===================================================== */
+
+@media (min-width: 1025px) and (max-width: 1359px) {
+
+  .nfp-hero {
+    min-height: 600px;
+    padding: 65px 0;
   }
 
-  .sge-not-found-button:hover {
+  .nfp-recovery-grid {
+    gap: 16px;
+  }
+
+  .nfp-recovery-card {
+    padding: 24px 18px;
+  }
+
+  .nfp-card-arrow {
+    top: 24px;
+    right: 18px;
+  }
+
+  .nfp-card-content h3 {
+    font-size: 16px;
+  }
+}
+
+
+/* =====================================================
+   TABLET SCREENS
+   ===================================================== */
+
+@media (max-width: 1024px) {
+
+  .nfp-hero {
+    min-height: auto;
+    padding: 70px 0;
+  }
+
+  .nfp-error-visual {
+    height: 220px;
+  }
+
+  .nfp-error-code {
+    font-size: 175px;
+  }
+
+  .nfp-recovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .nfp-recovery-card {
+    min-height: 205px;
+  }
+}
+
+
+/* =====================================================
+   MOBILE SCREENS
+   ===================================================== */
+
+@media (max-width: 767px) {
+
+  .nfp-hero {
+    padding: 50px 0 45px;
+  }
+
+  .nfp-eyebrow {
+    margin-bottom: 10px;
+
+    font-size: 10px;
+    letter-spacing: 1.8px;
+  }
+
+  .nfp-error-visual {
+    width: min(100%, 310px);
+    height: 180px;
+
+    margin-bottom: 8px;
+  }
+
+  .nfp-error-code {
+    font-size: 140px;
+  }
+
+  .nfp-globe {
+    width: 165px;
+    height: 165px;
+  }
+
+  .nfp-orbit-outer {
+    width: 195px;
+  }
+
+  .nfp-orbit-inner {
+    width: 145px;
+  }
+
+  .nfp-error-label {
+    margin-bottom: 16px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .nfp-heading-accent {
+    margin-bottom: 18px;
+  }
+
+  .nfp-heading {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .nfp-heading-highlight {
+    margin-top: 10px;
+    font-size: 0.76em;
+  }
+
+  .nfp-description {
+    margin-top: 18px;
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .nfp-actions {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .nfp-button {
+    min-height: 50px;
+    padding: 13px 20px;
+
+    font-size: 13px;
+  }
+
+  .nfp-brand-message {
+    margin-top: 25px;
+
+    font-size: 11px;
+    letter-spacing: 0.3px;
+  }
+
+  .nfp-recovery-header {
+    margin-bottom: 28px;
+  }
+
+  .nfp-recovery-header h2 {
+    font-size: 29px;
+  }
+
+  .nfp-recovery-header p {
+    font-size: 14px;
+  }
+
+  .nfp-recovery-grid {
+    gap: 12px;
+  }
+
+  .nfp-recovery-card {
+    min-height: 195px;
+    padding: 20px 15px;
+  }
+
+  .nfp-card-icon {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 16px;
+  }
+
+  .nfp-card-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .nfp-card-arrow {
+    top: 20px;
+    right: 15px;
+
+    width: 17px;
+    height: 17px;
+  }
+
+  .nfp-card-content h3 {
+    font-size: 15px;
+  }
+
+  .nfp-card-content p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+}
+
+
+/* =====================================================
+   SMALL MOBILE SCREENS
+   ===================================================== */
+
+@media (max-width: 400px) {
+
+  .nfp-hero {
+    padding: 42px 0 38px;
+  }
+
+  .nfp-error-visual {
+    height: 160px;
+  }
+
+  .nfp-error-code {
+    font-size: 120px;
+  }
+
+  .nfp-globe {
+    width: 145px;
+    height: 145px;
+  }
+
+  .nfp-orbit-outer {
+    width: 175px;
+  }
+
+  .nfp-orbit-inner {
+    width: 130px;
+  }
+
+  .nfp-heading {
+    font-size: 28px;
+  }
+
+  .nfp-description {
+    font-size: 13px;
+  }
+
+  .nfp-actions {
+    flex-direction: column;
+  }
+
+  .nfp-button {
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .nfp-recovery-header h2 {
+    font-size: 26px;
+  }
+
+  .nfp-recovery-card {
+    min-height: 190px;
+    padding: 16px 12px;
+  }
+
+  .nfp-card-arrow {
+    top: 16px;
+    right: 12px;
+  }
+
+  .nfp-card-content h3 {
+    font-size: 14px;
+  }
+}
+
+
+/* =====================================================
+   VERY NARROW SCREENS
+   ===================================================== */
+
+@media (max-width: 350px) {
+
+  .nfp-recovery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nfp-recovery-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .nfp-card-arrow {
+    top: 22px;
+    right: 22px;
+  }
+}
+
+
+/* =====================================================
+   SHORT DESKTOP AND LAPTOP SCREENS
+   ===================================================== */
+
+@media (min-width: 1025px) and (max-height: 700px) {
+
+  .nfp-hero {
+    min-height: auto;
+    padding: 45px 0;
+  }
+
+  .nfp-error-visual {
+    height: 185px;
+  }
+
+  .nfp-error-code {
+    font-size: 155px;
+  }
+
+  .nfp-globe {
+    width: 175px;
+    height: 175px;
+  }
+
+  .nfp-orbit-outer {
+    width: 210px;
+  }
+
+  .nfp-orbit-inner {
+    width: 155px;
+  }
+
+  .nfp-heading {
+    font-size: 38px;
+  }
+
+  .nfp-description {
+    margin-top: 17px;
+  }
+
+  .nfp-actions {
+    margin-top: 24px;
+  }
+
+  .nfp-brand-message {
+    margin-top: 22px;
+  }
+}
+
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nfp-page *,
+  .nfp-page *::before,
+  .nfp-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nfp-button:hover,
+  .nfp-recovery-card:hover,
+  .nfp-recovery-card:hover .nfp-card-arrow {
     transform: none;
   }
 }
+
+
+/* =====================================================
+   ANIMATIONS AND ACCESSIBILITY
+   ===================================================== */
+
+
+/* Screen Reader Only Content */
+
+.nfp-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* Route Change Heading Focus */
+
+.nfp-heading:focus {
+  outline: none;
+}
+
+
+/* Equal Height Recovery Cards */
+
+.nfp-recovery-item {
+  display: flex;
+
+  min-width: 0;
+  height: 100%;
+}
+
+.nfp-recovery-item .nfp-recovery-card {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* Decorative Orbit Animation */
+
+@keyframes nfp-orbit-rotate {
+
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+}
+
+
+/* Decorative Dot Animation */
+
+@keyframes nfp-dot-pulse {
+
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+
+/* Apply Motion Only When Allowed */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .nfp-orbit-outer {
+    animation:
+      nfp-orbit-rotate
+      30s
+      linear
+      1;
+  }
+
+  .nfp-dot-one {
+    animation:
+      nfp-dot-pulse
+      2s
+      ease-in-out
+      2;
+  }
+
+  .nfp-dot-two {
+    animation:
+      nfp-dot-pulse
+      2s
+      ease-in-out
+      2;
+  }
+}
+
+
+/* Stop Long Decorative Motion After Five Seconds */
+
+.nfp-orbit-outer {
+  animation-duration: 5s;
+}
+
+
+/* Improved Keyboard Focus */
+
+.nfp-button:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 5px;
+}
+
+.nfp-recovery-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+
+  border-color: var(--color-gold);
+}
+
+
+/* High Contrast Mode */
+
+@media (forced-colors: active) {
+
+  .nfp-error-code {
+    background: none;
+
+    color: CanvasText;
+
+    -webkit-text-fill-color: CanvasText;
+
+    filter: none;
+  }
+
+  .nfp-button,
+  .nfp-recovery-card {
+    border: 1px solid ButtonText;
+  }
+
+  .nfp-button:focus-visible,
+  .nfp-recovery-card:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .nfp-globe,
+  .nfp-orbit,
+  .nfp-orbit-dot {
+    display: none;
+  }
+}
+
+
+/* Reduced Motion Support */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nfp-orbit-outer,
+  .nfp-orbit-dot {
+    animation: none !important;
+  }
+
+  .nfp-button,
+  .nfp-recovery-card,
+  .nfp-card-icon,
+  .nfp-card-arrow {
+    transition: none !important;
+  }
+
+  .nfp-button:hover,
+  .nfp-recovery-card:hover,
+  .nfp-recovery-card:hover .nfp-card-arrow {
+    transform: none;
+  }
+}
+
