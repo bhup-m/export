@@ -126,7 +126,7 @@ export default function CompanyStory() {
           </h2>
 
           <p className="company-story-intro">
-            Sharanga Global Exports is built upon
+            Sharanga Exports is built upon
             generations of agricultural trading experience,
             strong sourcing relationships and a deep
             understanding of Indian agricultural produce.

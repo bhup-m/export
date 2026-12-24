@@ -208,7 +208,7 @@ export default function SourcingGallery() {
             Explore the agricultural environment,
             regional market ecosystem and fresh
             produce sourcing concepts that inspire
-            our vision at Sharanga Global Exports.
+            our vision at Sharanga Exports.
           </p>
         </motion.div>
 

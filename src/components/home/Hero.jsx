@@ -91,7 +91,7 @@ export default function Hero() {
     <section
       id="home"
       className="hero-section"
-      aria-label="Sharanga Global Exports introduction"
+      aria-label="Sharanga Exports introduction"
     >
       <Swiper
         modules={[

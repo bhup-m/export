@@ -180,7 +180,7 @@ export default function AgriculturalHeritage() {
             </p>
 
             <p>
-              Sharanga Global Exports builds upon this
+              Sharanga Exports builds upon this
               foundation with a vision to connect Indian
               agricultural produce with international
               business opportunities through transparent

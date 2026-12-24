@@ -2,6 +2,14 @@
 import { Routes, Route } from "react-router-dom";
 
 import MainLayout from "../components/layout/MainLayout";
+import { Outlet } from "react-router-dom";
+import AdminAuthProvider from "../context/AdminAuthProvider";
+import ProtectedRoute from "../components/admin/ProtectedRoute";
+import AdminLoginPage from "../pages/admin/AdminLoginPage";
+import AdminHomePage from "../pages/admin/AdminHomePage";
+import AdminLayout from "../components/admin/AdminLayout";
+
+import AdminEnquiriesPage from "../pages/admin/AdminEnquiriesPage";
 
 /* Main Website Pages */
 
@@ -22,6 +30,7 @@ import TermsAndConditionsPage from "../pages/TermsAndConditionsPage";
 /* Error Page */
 
 import NotFoundPage from "../pages/NotFoundPage";
+import AdminEnquiryDetailPage from "../pages/admin/AdminEnquiryDetailPage";
 
 
 function AppRoutes() {
@@ -78,6 +87,37 @@ function AppRoutes() {
 
         <Route path="*" element={<NotFoundPage />} />
 
+      </Route>
+      <Route
+        path="/admin"
+        element={
+          <AdminAuthProvider>
+            <Outlet />
+          </AdminAuthProvider>
+        }
+      >
+        <Route
+          path="login"
+          element={<AdminLoginPage />}
+        />
+
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route
+              index
+              element={<AdminHomePage />}
+            />
+
+            <Route
+              path="enquiries"
+              element={<AdminEnquiriesPage />}
+            />
+          </Route>
+          <Route
+            path="enquiries/:id"
+            element={<AdminEnquiryDetailPage />}
+          />
+        </Route>
       </Route>
 
     </Routes>

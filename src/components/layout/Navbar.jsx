@@ -66,7 +66,7 @@ function Navbar() {
         <Link
           to={ROUTES.HOME}
           onClick={closeMenu}
-          aria-label="Sharanga Global Exports Homepage"
+          aria-label="Sharanga Exports Homepage"
           className="flex shrink-0 items-center gap-2.5 sm:gap-3"
         >
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A052] text-[#102747] sm:h-12 sm:w-12">

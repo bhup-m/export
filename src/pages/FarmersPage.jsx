@@ -22,7 +22,7 @@ export default function FarmersPage() {
         eyebrow="OUR FARMERS & SOURCING"
         title="Rooted in Indian Agriculture."
         highlight="Connected to Global Markets."
-        description="Generations of agricultural experience, established farmer and merchant relationships, and a commitment to responsible sourcing form the foundation of Sharanga Global Exports."
+        description="Generations of agricultural experience, established farmer and merchant relationships, and a commitment to responsible sourcing form the foundation of Sharanga Exports."
         backgroundImage={farmersHeroImage}
         backgroundPosition="center 45%"
       >

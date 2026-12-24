@@ -30,7 +30,7 @@ export const companyJourney = [
     number: "03",
     label: "A New Chapter",
     icon: Compass,
-    title: "Sharanga Global Exports",
+    title: "Sharanga Exports",
     description:
       "Building upon our agricultural heritage with a new business vision focused on connecting Indian agricultural produce with international opportunities.",
   },

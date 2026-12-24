@@ -40,7 +40,7 @@ export default function ProductOverview({ product }) {
 
   const emailBody = encodeURIComponent(
     [
-      "Dear Sharanga Global Exports Team,",
+      "Dear Sharanga Exports Team,",
       "",
       `I am interested in sourcing ${product.name}.`,
       "",

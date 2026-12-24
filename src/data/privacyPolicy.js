@@ -38,7 +38,7 @@ export const privacyPolicy = {
   highlight: "Our Responsibility.",
 
   description:
-    "Understanding how Sharanga Global Exports handles information, respects privacy and approaches responsible business communication.",
+    "Understanding how Sharanga Exports handles information, respects privacy and approaches responsible business communication.",
 
   metadata: legalDetails.privacyPolicy,
 

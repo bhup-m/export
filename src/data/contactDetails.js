@@ -1,6 +1,6 @@
 
 export const contactDetails = {
-  companyName: "Sharanga Global Exports",
+  companyName: "Sharanga Exports",
 
   email: "info@sharangaglobal.com",
 

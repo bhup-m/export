@@ -16,7 +16,7 @@ import useNotFoundMetadata from "../../hooks/useNotFoundMetadata";
 export default function ProductNotFound() {
   const reduceMotion = useReducedMotion();
   useNotFoundMetadata(
-    "Product Not Found | Sharanga Global Exports"
+    "Product Not Found | Sharanga Exports"
   );
 
   return (

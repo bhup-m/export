@@ -107,7 +107,7 @@ export default function AboutIntro() {
           </h2>
 
           <p className="about-description">
-            Sharanga Global Exports is an Indian agricultural
+            Sharanga Exports is an Indian agricultural
             export venture built on a foundation of generations
             of agricultural trading experience, established
             relationships and a passion for connecting Indian

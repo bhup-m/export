@@ -262,7 +262,7 @@ function handleSectionSelect(sectionId) {
           </div>
 
           <span className="lp-eyebrow">
-            SHARANGA GLOBAL EXPORTS
+            SHARANGA EXPORTS
           </span>
 
           <h1 id="legal-page-title">

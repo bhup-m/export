@@ -17,7 +17,7 @@ export const qualityPhilosophy = {
   highlight: "Attention to Every Detail.",
 
   description: [
-    "At Sharanga Global Exports, we believe that quality begins long before agricultural produce is prepared for shipment. It starts with understanding the source, product characteristics and the requirements of our business partners.",
+    "At Sharanga Exports, we believe that quality begins long before agricultural produce is prepared for shipment. It starts with understanding the source, product characteristics and the requirements of our business partners.",
 
     "Drawing on our family's agricultural heritage and market knowledge, our approach focuses on careful produce selection, suitable handling practices and alignment with buyer-specific expectations.",
 
