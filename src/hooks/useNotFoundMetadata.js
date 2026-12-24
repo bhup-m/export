@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 
 const DEFAULT_ERROR_TITLE =
-  "404 - Page Not Found | Sharanga Global Exports";
+  "404 - Page Not Found | Sharanga Exports";
 
 
 /**

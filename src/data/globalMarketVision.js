@@ -14,7 +14,7 @@ export const globalMarketVision = {
   highlight: "Growing Together.",
 
   paragraphs: [
-    "Rooted in generations of Indian agricultural experience, Sharanga Global Exports aims to connect quality-focused agricultural sourcing with international business opportunities.",
+    "Rooted in generations of Indian agricultural experience, Sharanga Exports aims to connect quality-focused agricultural sourcing with international business opportunities.",
 
     "Our foundation in Maharashtra's agricultural trading ecosystem provides valuable insight into produce selection, seasonal availability and farmer and merchant relationships.",
 

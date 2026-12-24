@@ -84,7 +84,7 @@ export const sourcingNetworkFlow = [
   {
     id: "sharanga",
     icon: PackageCheck,
-    title: "Sharanga Global Exports",
+    title: "Sharanga Exports",
     description: "Sourcing coordination",
     featured: true,
   },

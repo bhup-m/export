@@ -67,7 +67,7 @@ export default function QualityStandards() {
             </h2>
 
             <p className="quality-description">
-              At Sharanga Global Exports, our approach
+              At Sharanga Exports, our approach
               prioritises freshness, consistency and
               applicable international market requirements.
               We aim to build quality-focused practices

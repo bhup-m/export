@@ -42,7 +42,7 @@ export const termsAndConditions = {
   highlight: "Defined by Transparency.",
 
   description:
-    "Understanding the principles, responsibilities and commercial framework associated with Sharanga Global Exports.",
+    "Understanding the principles, responsibilities and commercial framework associated with Sharanga Exports.",
 
   metadata: legalDetails.termsAndConditions,
 

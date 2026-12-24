@@ -335,7 +335,7 @@ export const contactFAQs = [
   {
     id: "contact-business",
     category: "partnerships",
-    question: "How can I contact Sharanga Global Exports?",
+    question: "How can I contact Sharanga Exports?",
     answer:
       `You can reach us through our business enquiry form or by emailing ${contactDetails.email}. Include your company information and business requirements so that we can better understand your enquiry.`,
     keywords: [

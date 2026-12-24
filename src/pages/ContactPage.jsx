@@ -18,7 +18,7 @@ export default function ContactPage() {
       {/* Contact Page Hero */}
 
       <PageHero
-        eyebrow="CONTACT SHARANGA GLOBAL EXPORTS"
+        eyebrow="CONTACT SHARANGA EXPORTS"
         title="Great Partnerships Begin"
         highlight="With a Conversation."
         description="Connect with us to explore agricultural sourcing, product requirements and long-term international business opportunities."

@@ -145,7 +145,7 @@ export default function OurFarmers() {
             </p>
 
             <p className="farmers-intro">
-              Sharanga Global Exports builds on
+              Sharanga Exports builds on
               this foundation with a vision to
               connect Indian agricultural produce
               with international business

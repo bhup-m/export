@@ -295,7 +295,7 @@ function NotFoundPage() {
             </span>
 
             <h2 id="nfp-recovery-heading">
-              Explore Sharanga Global Exports
+              Explore Sharanga Exports
             </h2>
 
             <p>

@@ -196,7 +196,7 @@ export default function Footer() {
 
             <p className="footer-brand-description">
               Rooted in India's agricultural
-              heritage, Sharanga Global Exports
+              heritage, Sharanga Exports
               is focused on connecting quality
               agricultural produce with global
               business opportunities through

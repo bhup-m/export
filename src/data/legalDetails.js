@@ -2,7 +2,7 @@
 import { contactDetails } from "./contactDetails";
 
 export const legalDetails = {
-  brandName: "Sharanga Global Exports",
+  brandName: "Sharanga Exports",
 
   legalEntityName: "",
 

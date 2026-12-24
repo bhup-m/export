@@ -50,7 +50,7 @@ export const businessInformation = {
   highlight: "Global Vision.",
 
   description:
-    "Rooted in Maharashtra's agricultural trading community, Sharanga Global Exports brings together generations of family experience and a vision to connect Indian agricultural produce with international business opportunities.",
+    "Rooted in Maharashtra's agricultural trading community, Sharanga Exports brings together generations of family experience and a vision to connect Indian agricultural produce with international business opportunities.",
 
   heritage:
     "30+ years of family experience in agricultural trade",

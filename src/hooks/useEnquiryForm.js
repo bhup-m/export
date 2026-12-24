@@ -1,9 +1,4 @@
-
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   useLocation,
@@ -34,10 +29,6 @@ import {
   EnquiryApiError,
 } from "../services/enquiryService";
 
-/* ========================================
-   DEFAULT FORM VALUES
-======================================== */
-
 const defaultValues = {
   fullName: "",
   companyName: "",
@@ -52,54 +43,37 @@ const defaultValues = {
   consent: false,
 };
 
-const allowedFields =
-  new Set(Object.keys(defaultValues));
+const allowedFields = new Set(
+  Object.keys(defaultValues)
+);
 
-/* ========================================
-   CONTEXTUAL DEFAULT VALUES
-======================================== */
+const initialSubmissionStatus = {
+  type: "idle",
+  message: "",
+  enquiryId: null,
+};
 
-function getContextualDefaultValues(
-  searchParams
-) {
-  const context =
-    getEnquiryContext(searchParams);
+function getContextualDefaultValues(searchParams) {
+  const context = getEnquiryContext(searchParams);
 
   return {
     ...defaultValues,
-
-    product:
-      context.product ||
-      defaultValues.product,
-
-    country:
-      context.country ||
-      defaultValues.country,
-
+    product: context.product || defaultValues.product,
+    country: context.country || defaultValues.country,
     enquiryType:
-      context.enquiryType ||
-      defaultValues.enquiryType,
+      context.enquiryType || defaultValues.enquiryType,
   };
 }
 
-/* ========================================
-   ENQUIRY FORM HOOK
-======================================== */
-
 export default function useEnquiryForm() {
   const [searchParams] = useSearchParams();
-
   const location = useLocation();
 
   const lastContextKey = useRef(null);
-
   const submissionLock = useRef(false);
 
   const [submissionStatus, setSubmissionStatus] =
-    useState({
-      type: "idle",
-      message: "",
-    });
+    useState(initialSubmissionStatus);
 
   const {
     register,
@@ -109,41 +83,24 @@ export default function useEnquiryForm() {
     clearErrors,
     reset,
     watch,
-
-    formState: {
-      errors,
-      isSubmitting,
-    },
+    formState: { errors, isSubmitting },
   } = useForm({
     defaultValues:
       getContextualDefaultValues(searchParams),
-
     mode: "onTouched",
-
     reValidateMode: "onChange",
-
     shouldFocusError: true,
   });
-
-  /* ========================================
-     PRODUCT OPTIONS
-  ======================================== */
 
   const productOptions = [
     ...new Set([
       ...getActiveProducts().map(
         (product) => product.name
       ),
-
       "Multiple Products",
-
       "Other / Custom Requirement",
     ]),
   ];
-
-  /* ========================================
-     CENTRALIZED VALIDATION RULES
-  ======================================== */
 
   const validationRules =
     createEnquiryValidationRules({
@@ -153,17 +110,11 @@ export default function useEnquiryForm() {
       enquiryTypes,
     });
 
-  /* ========================================
-     CONTEXTUAL PRESELECTION
-  ======================================== */
-
   useEffect(() => {
     const contextKey =
       `${location.pathname}:${location.search}`;
 
-    if (
-      lastContextKey.current === contextKey
-    ) {
+    if (lastContextKey.current === contextKey) {
       return;
     }
 
@@ -185,17 +136,9 @@ export default function useEnquiryForm() {
       shouldTouch: false,
     };
 
-    setValue(
-      "product",
-      context.product,
-      options
-    );
+    setValue("product", context.product, options);
 
-    setValue(
-      "country",
-      context.country,
-      options
-    );
+    setValue("country", context.country, options);
 
     setValue(
       "enquiryType",
@@ -209,10 +152,7 @@ export default function useEnquiryForm() {
       "enquiryType",
     ]);
 
-    setSubmissionStatus({
-      type: "idle",
-      message: "",
-    });
+    setSubmissionStatus(initialSubmissionStatus);
   }, [
     location.pathname,
     location.search,
@@ -221,18 +161,19 @@ export default function useEnquiryForm() {
     clearErrors,
   ]);
 
-  /* ========================================
-     SERVER FIELD ERRORS
-  ======================================== */
-
   const applyServerErrors = (error) => {
-    if (!(error instanceof EnquiryApiError)) {
+    if (
+      !Array.isArray(error?.fieldErrors)
+    ) {
       return;
     }
 
     error.fieldErrors.forEach(
       ({ field, message }) => {
-        if (allowedFields.has(field)) {
+        if (
+          allowedFields.has(field) &&
+          typeof message === "string"
+        ) {
           setError(field, {
             type: "server",
             message,
@@ -242,10 +183,6 @@ export default function useEnquiryForm() {
     );
   };
 
-  /* ========================================
-     FORM SUBMISSION
-  ======================================== */
-
   const onSubmit = async (data) => {
     if (submissionLock.current) {
       return;
@@ -253,35 +190,39 @@ export default function useEnquiryForm() {
 
     submissionLock.current = true;
 
-    setSubmissionStatus({
-      type: "idle",
-      message: "",
-    });
+    clearErrors();
+
+    setSubmissionStatus(initialSubmissionStatus);
 
     try {
       const payload =
         normalizeEnquiryPayload(data);
 
-      await submitEnquiry(payload);
+      const response =
+        await submitEnquiry(payload);
+
+      const enquiryId =
+        response?.enquiryId ||
+        response?.data?.enquiryId ||
+        null;
 
       reset(
-        getContextualDefaultValues(
-          searchParams
-        )
+        getContextualDefaultValues(searchParams)
       );
 
       setSubmissionStatus({
         type: "success",
-
-        message:
-          "Thank you for your business enquiry. Your requirements have been submitted successfully.",
+        enquiryId,
+        message: enquiryId
+          ? `Thank you for your business enquiry. Your requirements have been submitted successfully. Your enquiry reference is ${enquiryId}.`
+          : "Thank you for your business enquiry. Your requirements have been submitted successfully.",
       });
     } catch (error) {
       applyServerErrors(error);
 
       setSubmissionStatus({
         type: "error",
-
+        enquiryId: null,
         message:
           error instanceof EnquiryApiError
             ? error.message
@@ -292,22 +233,14 @@ export default function useEnquiryForm() {
     }
   };
 
-  /* ========================================
-     INVALID SUBMISSION
-  ======================================== */
-
   const onInvalid = () => {
     setSubmissionStatus({
       type: "error",
-
+      enquiryId: null,
       message:
         "Please review the highlighted fields before submitting your enquiry.",
     });
   };
-
-  /* ========================================
-     PUBLIC HOOK INTERFACE
-  ======================================== */
 
   return {
     register,
@@ -321,11 +254,9 @@ export default function useEnquiryForm() {
     submissionStatus,
 
     countries: enquiryCountries,
-
     productOptions,
     quantityUnits,
     enquiryTypes,
-
     validationRules,
 
     onSubmit,

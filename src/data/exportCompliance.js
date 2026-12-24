@@ -250,4 +250,4 @@ export const complianceResources = [
 ];
 
 export const complianceDisclaimer =
-  "This section provides general information about export compliance considerations and future quality objectives. It does not represent a declaration that Sharanga Global Exports currently holds any listed registration, licence or certification. Actual requirements depend on the product, business activity, destination, shipment and applicable regulations.";
+  "This section provides general information about export compliance considerations and future quality objectives. It does not represent a declaration that Sharanga Exports currently holds any listed registration, licence or certification. Actual requirements depend on the product, business activity, destination, shipment and applicable regulations.";
