@@ -1,127 +1,212 @@
+import { lazy, Suspense } from "react";
 
-import { Routes, Route } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Outlet,
+} from "react-router-dom";
+
+import { PUBLIC_ONLY } from "../config/deployment";
 
 import MainLayout from "../components/layout/MainLayout";
-import { Outlet } from "react-router-dom";
-import AdminAuthProvider from "../context/AdminAuthProvider";
-import ProtectedRoute from "../components/admin/ProtectedRoute";
-import AdminLoginPage from "../pages/admin/AdminLoginPage";
-import AdminHomePage from "../pages/admin/AdminHomePage";
-import AdminLayout from "../components/admin/AdminLayout";
-
-import AdminEnquiriesPage from "../pages/admin/AdminEnquiriesPage";
-
-/* Main Website Pages */
-
 import HomePage from "../pages/HomePage";
-import AboutPage from "../pages/AboutPage";
-import ProductsPage from "../pages/ProductsPage";
-import ProductDetailsPage from "../pages/ProductDetailsPage";
-import FarmersPage from "../pages/FarmersPage";
-import QualityPage from "../pages/QualityPage";
-import GlobalMarketsPage from "../pages/GlobalMarketsPage";
-import ContactPage from "../pages/ContactPage";
 
-/* Legal Pages */
+/* Public pages */
 
-import PrivacyPolicyPage from "../pages/PrivacyPolicyPage";
-import TermsAndConditionsPage from "../pages/TermsAndConditionsPage";
+const AboutPage = lazy(() => import("../pages/AboutPage"));
 
-/* Error Page */
+const ProductsPage = lazy(() => import("../pages/ProductsPage"));
 
-import NotFoundPage from "../pages/NotFoundPage";
-import AdminEnquiryDetailPage from "../pages/admin/AdminEnquiryDetailPage";
+const ProductDetailsPage = lazy(
+  () => import("../pages/ProductDetailsPage")
+);
 
+const FarmersPage = lazy(() => import("../pages/FarmersPage"));
 
-function AppRoutes() {
+const QualityPage = lazy(() => import("../pages/QualityPage"));
+
+const GlobalMarketsPage = lazy(
+  () => import("../pages/GlobalMarketsPage")
+);
+
+const ContactPage = lazy(() => import("../pages/ContactPage"));
+
+const PrivacyPolicyPage = lazy(
+  () => import("../pages/PrivacyPolicyPage")
+);
+
+const TermsAndConditionsPage = lazy(
+  () => import("../pages/TermsAndConditionsPage")
+);
+
+const NotFoundPage = lazy(
+  () => import("../pages/NotFoundPage")
+);
+
+/* Admin modules — only enabled outside public-only mode */
+
+const AdminAuthProvider = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../context/AdminAuthProvider"));
+
+const ProtectedRoute = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../components/admin/ProtectedRoute"));
+
+const AdminLayout = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../components/admin/AdminLayout"));
+
+const AdminLoginPage = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../pages/admin/AdminLoginPage"));
+
+const AdminHomePage = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../pages/admin/AdminHomePage"));
+
+const AdminEnquiriesPage = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../pages/admin/AdminEnquiriesPage"));
+
+const AdminEnquiryDetailPage = PUBLIC_ONLY
+  ? null
+  : lazy(() => import("../pages/admin/AdminEnquiryDetailPage"));
+
+/* Loading fallback */
+
+function PageLoading() {
+  return (
+    <div
+      className="flex min-h-[55vh] flex-col items-center justify-center gap-5"
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        className="h-10 w-10 rounded-full border-2 border-[#C5A052]/25 border-t-[#C5A052] motion-safe:animate-spin"
+        aria-hidden="true"
+      />
+
+      <span className="text-sm font-medium text-[#102747]">
+        Loading...
+      </span>
+    </div>
+  );
+}
+
+function LazyPage({ children }) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      {children}
+    </Suspense>
+  );
+}
+
+/* Application routes */
+
+export default function AppRoutes() {
   return (
     <Routes>
-
       <Route path="/" element={<MainLayout />}>
-
-        {/* Homepage */}
 
         <Route index element={<HomePage />} />
 
+        <Route
+          path="about"
+          element={<LazyPage><AboutPage /></LazyPage>}
+        />
 
-        {/* Company Pages */}
+        <Route
+          path="farmers"
+          element={<LazyPage><FarmersPage /></LazyPage>}
+        />
 
-        <Route path="about" element={<AboutPage />} />
+        <Route
+          path="quality"
+          element={<LazyPage><QualityPage /></LazyPage>}
+        />
 
-        <Route path="farmers" element={<FarmersPage />} />
+        <Route
+          path="markets"
+          element={<LazyPage><GlobalMarketsPage /></LazyPage>}
+        />
 
-        <Route path="quality" element={<QualityPage />} />
-
-        <Route path="markets" element={<GlobalMarketsPage />} />
-
-
-        {/* Product Pages */}
-
-        <Route path="products" element={<ProductsPage />} />
+        <Route
+          path="products"
+          element={<LazyPage><ProductsPage /></LazyPage>}
+        />
 
         <Route
           path="products/:slug"
-          element={<ProductDetailsPage />}
+          element={
+            <LazyPage>
+              <ProductDetailsPage />
+            </LazyPage>
+          }
         />
 
-
-        {/* Contact Page */}
-
-        <Route path="contact" element={<ContactPage />} />
-
-
-        {/* Legal Pages */}
+        <Route
+          path="contact"
+          element={<LazyPage><ContactPage /></LazyPage>}
+        />
 
         <Route
           path="privacy-policy"
-          element={<PrivacyPolicyPage />}
+          element={<LazyPage><PrivacyPolicyPage /></LazyPage>}
         />
 
         <Route
           path="terms-and-conditions"
-          element={<TermsAndConditionsPage />}
+          element={
+            <LazyPage>
+              <TermsAndConditionsPage />
+            </LazyPage>
+          }
         />
 
-
-        {/* Global 404 Fallback */}
-
-        <Route path="*" element={<NotFoundPage />} />
-
-      </Route>
-      <Route
-        path="/admin"
-        element={
-          <AdminAuthProvider>
-            <Outlet />
-          </AdminAuthProvider>
-        }
-      >
         <Route
-          path="login"
-          element={<AdminLoginPage />}
+          path="*"
+          element={<LazyPage><NotFoundPage /></LazyPage>}
         />
 
-        <Route element={<ProtectedRoute />}>
-          <Route element={<AdminLayout />}>
-            <Route
-              index
-              element={<AdminHomePage />}
-            />
-
-            <Route
-              path="enquiries"
-              element={<AdminEnquiriesPage />}
-            />
-          </Route>
-          <Route
-            path="enquiries/:id"
-            element={<AdminEnquiryDetailPage />}
-          />
-        </Route>
       </Route>
 
+      {!PUBLIC_ONLY && (
+        <Route
+          path="/admin"
+          element={
+            <LazyPage>
+              <AdminAuthProvider>
+                <Outlet />
+              </AdminAuthProvider>
+            </LazyPage>
+          }
+        >
+          <Route
+            path="login"
+            element={<AdminLoginPage />}
+          />
+
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AdminLayout />}>
+              <Route
+                index
+                element={<AdminHomePage />}
+              />
+
+              <Route
+                path="enquiries"
+                element={<AdminEnquiriesPage />}
+              />
+
+              <Route
+                path="enquiries/:id"
+                element={<AdminEnquiryDetailPage />}
+              />
+            </Route>
+          </Route>
+        </Route>
+      )}
     </Routes>
   );
 }
-
-export default AppRoutes;

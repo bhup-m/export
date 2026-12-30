@@ -1007,3 +1007,55 @@
     transform: none;
   }
 }
+
+/* Official Sharanga Exports Branding */
+
+.footer-brand-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  text-decoration: none;
+}
+
+.footer-brand-emblem {
+  display: block;
+  width: 76px;
+  height: 60px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.footer-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+}
+
+.footer-brand-subtitle {
+  margin-top: 5px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #c5a052;
+}
+
+@media (max-width: 576px) {
+  .footer-brand-emblem {
+    width: 64px;
+    height: 50px;
+  }
+
+  .footer-brand-name {
+    font-size: 23px;
+  }
+}

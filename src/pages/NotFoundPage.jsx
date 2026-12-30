@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import useNotFoundMetadata from "../hooks/useNotFoundMetadata";
+// import useNotFoundMetadata from "../hooks/useNotFoundMetadata";
 
 import {
   ArrowRight,
@@ -57,7 +57,7 @@ const recoveryLinks = [
 /* Main 404 Page Component */
 
 function NotFoundPage() {
-  useNotFoundMetadata();
+  // useNotFoundMetadata();
   const shouldReduceMotion = useReducedMotion();
 
   const headingRef = useRef(null);
@@ -223,8 +223,7 @@ function NotFoundPage() {
           >
             The page you are looking for may have been
             moved, renamed or is no longer available.
-            Discover fresh opportunities with Sharanga
-            Global Exports.
+            Discover fresh opportunities with Sharanga Exports.
           </motion.p>
 
 

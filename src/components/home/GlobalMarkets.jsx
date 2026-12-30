@@ -16,7 +16,7 @@ import {
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../data/navigation";
 
-import WorldMap from "../common/WorldMap";
+import WorldMap from "../common/LazyWorldMap";
 
 import { globalMarkets } from "../../data/globalMarkets";
 

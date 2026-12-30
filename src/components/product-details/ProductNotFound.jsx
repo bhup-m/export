@@ -11,13 +11,13 @@ import { motion, useReducedMotion } from "motion/react";
 import { ROUTES } from "../../data/navigation";
 
 import "./ProductNotFound.css";
-import useNotFoundMetadata from "../../hooks/useNotFoundMetadata";
+// import useNotFoundMetadata from "../../hooks/useNotFoundMetadata";
 
 export default function ProductNotFound() {
   const reduceMotion = useReducedMotion();
-  useNotFoundMetadata(
-    "Product Not Found | Sharanga Exports"
-  );
+  // useNotFoundMetadata(
+  //   "Product Not Found | Sharanga Exports"
+  // );
 
   return (
     <section

@@ -1,0 +1,219 @@
+.direct-enquiry {
+  padding: 90px 24px;
+  background: #f6f8fa;
+  scroll-margin-top: 100px;
+}
+
+.direct-enquiry-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.direct-enquiry-heading {
+  max-width: 700px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.direct-enquiry-eyebrow {
+  color: #967437;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.direct-enquiry-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.2;
+  color: #102747;
+  margin: 16px 0;
+}
+
+.direct-enquiry-heading h2 span {
+  color: #967437;
+}
+
+.direct-enquiry-heading p {
+  color: #586578;
+  line-height: 1.8;
+}
+
+.direct-enquiry-product {
+  color: #102747 !important;
+  font-weight: 600;
+}
+
+.direct-enquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 320px), 1fr)
+  );
+  gap: 24px;
+}
+
+.direct-enquiry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #ffffff;
+  padding: 36px;
+  border: 1px solid #e1e6eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 35px rgba(16, 39, 71, 0.06);
+}
+
+.direct-enquiry-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.email-icon {
+  background: #edf1f6;
+  color: #102747;
+}
+
+.whatsapp-icon {
+  background: #e9f8ef;
+  color: #128c4c;
+}
+
+.direct-enquiry-card h3 {
+  font-size: 25px;
+  font-weight: 600;
+  color: #102747;
+  margin-bottom: 12px;
+}
+
+.direct-enquiry-card p {
+  color: #586578;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.direct-enquiry-contact {
+  color: #102747;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin-bottom: 25px;
+}
+
+.direct-enquiry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+  transition: background-color 0.2s ease;
+}
+
+.email-button {
+  background: #102747;
+  color: #ffffff;
+}
+
+.email-button:hover {
+  background: #203d61;
+}
+
+.whatsapp-button {
+  background: #147d46;
+  color: #ffffff;
+}
+
+.whatsapp-button:hover {
+  background: #106638;
+}
+
+.direct-enquiry-button:focus-visible {
+  outline: 3px solid #c5a052;
+  outline-offset: 4px;
+}
+
+@media (max-width: 576px) {
+  .direct-enquiry {
+    padding: 55px 18px;
+  }
+
+  .direct-enquiry-card {
+    padding: 24px;
+  }
+
+  .direct-enquiry-button {
+    width: 100%;
+  }
+}
+
+.direct-enquiry-socials {
+  margin-top: 40px;
+  padding: 32px 20px;
+  border: 1px solid #e1e6eb;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.direct-enquiry-socials h3 {
+  color: #102747;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.direct-social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.direct-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  background: #102747;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.direct-social-link.instagram:hover {
+  background: #c13584;
+}
+
+.direct-social-link.linkedin:hover {
+  background: #0a66c2;
+}
+
+.direct-social-link.facebook:hover {
+  background: #0866ff;
+}
+
+.direct-social-link:focus-visible {
+  outline: 3px solid #c5a052;
+  outline-offset: 4px;
+}
+
+@media (max-width: 576px) {
+  .direct-social-links {
+    flex-direction: column;
+  }
+
+  .direct-social-link {
+    width: 100%;
+  }
+}

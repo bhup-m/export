@@ -17,8 +17,8 @@ import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-import farmImage from "../../assets/images/hero/hero-farm.jpg";
-import productsImage from "../../assets/images/hero/hero-products.jpg";
+import farmImage from "../../assets/images/hero/hero-farm.webp";
+import productsImage from "../../assets/images/hero/hero-products.webp";
 import exportImage from "../../assets/images/hero/hero-export.jpg";
 
 import "./Hero.css";

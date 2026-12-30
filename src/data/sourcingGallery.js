@@ -1,10 +1,10 @@
 
-import farmerMainImage from "../assets/images/farmers/farmer-main.jpg";
+import farmerMainImage from "../assets/images/farmers/farmer-main.webp";
 import farmSourcingImage from "../assets/images/farmers/farm-sourcing.jpg";
 import merchantNetworkImage from "../assets/images/farmers/merchant-network.jpg";
 import produceSelectionImage from "../assets/images/farmers/produce-selection.jpg";
 import qualityInspectionImage from "../assets/images/quality/quality-inspection.jpg";
-import agriculturalProductsImage from "../assets/images/hero/hero-products.jpg";
+import agriculturalProductsImage from "../assets/images/hero/hero-products.webp";
 
 export const galleryCategories = [
   {

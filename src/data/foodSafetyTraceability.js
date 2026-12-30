@@ -151,7 +151,7 @@ export const traceabilityStages = [
 ];
 
 export const traceabilityRecord = {
-  reference: "SGE-DEMO-001",
+  reference: "SE-DEMO-001",
 
   label: "ILLUSTRATIVE RECORD",
 
@@ -162,7 +162,7 @@ export const traceabilityRecord = {
     {
       id: "batch-reference",
       label: "Batch Reference",
-      value: "SGE-DEMO-001",
+      value: "SE-DEMO-001",
     },
     {
       id: "product",

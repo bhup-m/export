@@ -15,7 +15,7 @@ import meshBagsImage from "../assets/images/quality/packaging/mesh-bags.jpg";
 
 import corrugatedCartonsImage from "../assets/images/quality/packaging/corrugated-cartons.jpg";
 
-import protectiveCratesImage from "../assets/images/quality/packaging/protective-crates.jpg";
+import protectiveCratesImage from "../assets/images/quality/packaging/protective-crates.webp";
 
 export const packagingTypes = [
   {

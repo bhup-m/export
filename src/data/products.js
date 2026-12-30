@@ -3,8 +3,9 @@ import onionImage from "../assets/images/products/onion.jpg";
 import greenChilliImage from "../assets/images/products/green-chilli.jpg";
 import okraImage from "../assets/images/products/okra.jpg";
 import tomatoImage from "../assets/images/products/tomato.jpg";
-import bananaImage from "../assets/images/products/banana.jpg";
+import bananaImage from "../assets/images/products/banana.webp";
 import pomegranateImage from "../assets/images/products/pomegranate.jpg";
+import { additionalProducts } from "./additionalProducts";
 
 /* ========================================
    PRODUCT CATEGORIES
@@ -22,6 +23,18 @@ export const productCategories = [
   {
     id: "fruits",
     label: "Fruits",
+  },
+  {
+    id: "spices",
+    label: "Spices & Roots",
+  },
+  {
+    id: "grains",
+    label: "Grains",
+  },
+  {
+    id: "nuts-oilseeds",
+    label: "Nuts & Oilseeds",
   },
 ];
 
@@ -409,6 +422,7 @@ export const products = [
       "fresh fruit",
     ],
   },
+  ...additionalProducts,
 ];
 
 /* ========================================

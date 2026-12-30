@@ -8,7 +8,7 @@ import {
 
 import middleEastImage from "../assets/images/markets/regions/middle-east.jpg";
 import asiaImage from "../assets/images/markets/regions/asia.jpg";
-import europeImage from "../assets/images/markets/regions/europe.jpg";
+import europeImage from "../assets/images/markets/regions/europe.webp";
 import africaImage from "../assets/images/markets/regions/africa.jpg";
 
 export const regionalOpportunities = [
