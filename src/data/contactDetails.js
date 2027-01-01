@@ -5,7 +5,7 @@ const whatsappNumber = (
 export const contactDetails = {
   companyName: "Sharanga Exports",
   email: "exports@sharangaexports.com",
-  website: "sharanga.com",
+  website: "sharangaexports.com",
   whatsapp: /^[1-9]\d{7,14}$/.test(whatsappNumber)
     ? whatsappNumber
     : "",
