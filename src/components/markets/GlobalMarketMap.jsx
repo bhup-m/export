@@ -16,7 +16,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-import WorldMap from "../common/WorldMap";
+import WorldMap from "../common/LazyWorldMap";
 
 import { globalMarkets } from "../../data/globalMarkets";
 

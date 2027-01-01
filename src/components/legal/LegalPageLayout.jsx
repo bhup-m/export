@@ -457,8 +457,7 @@ function handleSectionSelect(sectionId) {
             </h2>
 
             <p>
-              Connect with Sharanga Global
-              Exports regarding our website
+              Connect with Sharanga Exports regarding our website
               policies or business information.
             </p>
           </div>

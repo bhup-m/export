@@ -15,8 +15,9 @@ import {
   indianIslandTerritories
 } from "../../data/globalMarkets";
 
-import worldMapData from "../../assets/maps/world-india-corrected.json";
-
+// import worldMapData from "../../assets/maps/world-india-corrected.json";
+// import worldData from "../../assets/maps/world-india-corrected.json?url";
+import worldData from "../../assets/maps/world-india-optimized.json?url";
 import "./WorldMap.css";
 
 export default function WorldMap({
@@ -59,7 +60,7 @@ export default function WorldMap({
         aria-label="India and potential international export markets"
       >
         {/* World Geography */}
-        <Geographies geography={worldMapData}>
+        <Geographies geography={worldData}>
           {({ geographies }) =>
             geographies.map((geo) => {
               const isIndia =

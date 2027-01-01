@@ -179,8 +179,7 @@ export default function BuyerEnquiryForm({
 
               <p className="bef-intro-description">
                 Share your agricultural sourcing
-                requirements with Sharanga Global
-                Exports to explore potential supply
+                requirements with Sharanga Exports to explore potential supply
                 arrangements aligned with your
                 business needs.
               </p>

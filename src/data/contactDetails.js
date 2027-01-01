@@ -1,12 +1,14 @@
+const whatsappNumber = (
+  import.meta.env.VITE_WHATSAPP_NUMBER || ""
+).replace(/\D/g, "");
 
 export const contactDetails = {
   companyName: "Sharanga Exports",
-
-  email: "info@sharangaglobal.com",
-
-  website: "www.sharangaglobal.com",
-
-  whatsapp: "",
+  email: "exports@sharangaexports.com",
+  website: "sharanga.com",
+  whatsapp: /^[1-9]\d{7,14}$/.test(whatsappNumber)
+    ? whatsappNumber
+    : "",
 
   location: {
     city: "Amalner",
@@ -16,15 +18,11 @@ export const contactDetails = {
   },
 
   socialLinks: {
-  linkedin: "https://www.linkedin.com/",
-  instagram: "https://www.instagram.com/",
-  facebook: "https://www.facebook.com/",
-},
+    linkedin: import.meta.env.VITE_LINKEDIN_URL || "",
+    instagram: import.meta.env.VITE_INSTAGRAM_URL || "",
+    facebook: import.meta.env.VITE_FACEBOOK_URL || "",
+  },
 };
-
-/* ========================================
-   QUANTITY UNITS
-======================================== */
 
 export const quantityUnits = [
   "Kilograms (KG)",
@@ -34,10 +32,6 @@ export const quantityUnits = [
   "40ft Container",
   "Other",
 ];
-
-/* ========================================
-   ENQUIRY TYPES
-======================================== */
 
 export const enquiryTypes = [
   "Product Quotation",

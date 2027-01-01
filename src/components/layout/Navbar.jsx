@@ -1,12 +1,19 @@
 
 import { useState } from "react";
-
 import {
-  Globe2,
+  // Globe2,
   Menu,
   X,
   ArrowUpRight,
 } from "lucide-react";
+import sharangaEmblem from "../../assets/images/brand/sharanga-emblem.webp";
+
+// import {
+  
+//   Menu,
+//   X,
+//   ArrowUpRight,
+// } from "lucide-react";
 
 import {
   Link,
@@ -63,34 +70,60 @@ function Navbar() {
 
         {/* BRAND LOGO */}
 
+        {/* BRAND LOGO */}
+
         <Link
           to={ROUTES.HOME}
           onClick={closeMenu}
           aria-label="Sharanga Exports Homepage"
-          className="flex shrink-0 items-center gap-2.5 sm:gap-3"
+          className="flex shrink-0 items-center gap-2 sm:gap-3"
         >
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A052] text-[#102747] sm:h-12 sm:w-12">
+          <img
+            src={sharangaEmblem}
+            alt=""
+            width={70}
+            height={56}
+            className="
+      block
+      h-[44px] w-[56px]
+      shrink-0
+      object-contain
+      sm:h-[52px] sm:w-[64px]
+      lg:h-[56px] lg:w-[70px]
+    "
+          />
 
-            <Globe2
-              size={34}
-              strokeWidth={1.2}
-              aria-hidden="true"
-            />
+          <div className="leading-none">
 
-            <span className="absolute bg-white px-1 font-serif text-[10px] font-bold">
-              SGE
-            </span>
-
-          </div>
-
-          <div className="leading-tight">
-
-            <span className="block font-[var(--font-heading)] text-[18px] font-bold tracking-[1.5px] text-[#102747] sm:text-[21px] lg:text-[23px]">
+            <span
+              className="
+        block
+        font-[var(--font-heading)]
+        text-[18px]
+        font-bold
+        tracking-[1.5px]
+        text-[#102747]
+        sm:text-[21px]
+        2xl:text-[23px]
+      "
+            >
               SHARANGA
             </span>
 
-            <span className="block text-[8px] font-bold tracking-[2.5px] text-[#C5A052] sm:text-[10px] sm:tracking-[3px]">
-              GLOBAL EXPORTS
+            <span
+              className="
+        mt-1
+        block
+        font-[var(--font-heading)]
+        text-[10px]
+        font-bold
+        tracking-[3px]
+        text-[#C5A052]
+        sm:text-[12px]
+        sm:tracking-[4px]
+      "
+            >
+              EXPORTS
             </span>
 
           </div>
@@ -117,21 +150,19 @@ function Navbar() {
                       : "page"
                     : undefined
                 }
-                className={`group relative whitespace-nowrap py-2 text-[12px] xl:text-[13px] font-semibold transition-colors duration-300 hover:text-[#C5A052] ${
-                  active
+                className={`group relative whitespace-nowrap py-2 text-[12px] xl:text-[13px] font-semibold transition-colors duration-300 hover:text-[#C5A052] ${active
                     ? "text-[#C5A052]"
                     : "text-[#102747]"
-                }`}
+                  }`}
               >
                 {link.label}
 
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-0 h-[2px] bg-[#C5A052] transition-all duration-300 ${
-                    active
+                  className={`absolute bottom-0 left-0 h-[2px] bg-[#C5A052] transition-all duration-300 ${active
                       ? "w-full"
                       : "w-0 group-hover:w-full"
-                  }`}
+                    }`}
                 />
               </Link>
             );
@@ -185,11 +216,10 @@ function Navbar() {
 
       <div
         id="mobile-navigation"
-        className={`absolute left-0 top-full w-full border-t border-slate-100 bg-white shadow-xl transition-all duration-300 lg:hidden ${
-          menuOpen
+        className={`absolute left-0 top-full w-full border-t border-slate-100 bg-white shadow-xl transition-all duration-300 lg:hidden ${menuOpen
             ? "visible translate-y-0 opacity-100"
             : "invisible pointer-events-none -translate-y-3 opacity-0"
-        }`}
+          }`}
       >
         <nav
           aria-label="Mobile navigation"
@@ -212,11 +242,10 @@ function Navbar() {
                       : "page"
                     : undefined
                 }
-                className={`border-b border-slate-100 py-4 text-sm font-semibold transition-colors duration-300 hover:text-[#C5A052] ${
-                  active
+                className={`border-b border-slate-100 py-4 text-sm font-semibold transition-colors duration-300 hover:text-[#C5A052] ${active
                     ? "text-[#C5A052]"
                     : "text-[#102747]"
-                }`}
+                  }`}
               >
                 {link.label}
               </Link>

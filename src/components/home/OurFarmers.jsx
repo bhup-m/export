@@ -12,7 +12,7 @@ import {
   sourcingNetwork,
 } from "../../data/farmers";
 
-import farmerMainImage from "../../assets/images/farmers/farmer-main.jpg";
+import farmerMainImage from "../../assets/images/farmers/farmer-main.webp";
 
 import "./OurFarmers.css";
 import { Link } from "react-router-dom";
@@ -245,8 +245,7 @@ export default function OurFarmers() {
 
             <p>
               Explore fresh produce sourcing
-              opportunities with Sharanga Global
-              Exports.
+              opportunities with Sharanga Exports.
             </p>
           </div>
 

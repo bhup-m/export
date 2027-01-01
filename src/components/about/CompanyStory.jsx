@@ -143,8 +143,7 @@ export default function CompanyStory() {
           </p>
 
           <p className="company-story-description">
-            Building upon this foundation, Sharanga Global
-            Exports represents a new chapter in our journey.
+            Building upon this foundation, Sharanga Exports represents a new chapter in our journey.
             Our vision is to connect Indian agricultural
             produce with international buyers through
             responsible sourcing, transparent communication
