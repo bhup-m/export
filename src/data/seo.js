@@ -2,7 +2,7 @@ import { getProductBySlug } from "./products";
 
 export const SITE_SEO = {
   name: "Sharanga Exports",
-  url: "https://sharanga.com",
+  url: "https://sharangaexports.com",
   email: "exports@sharangaexports.com",
   locale: "en_IN",
 
